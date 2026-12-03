@@ -82,6 +82,10 @@ public class GuideBuilder extends AbstractBuilder {
                 attributes.put(linkKeyPrefix + "_url", context.getLinks().get(guide));
             }
         }
+
+        // TODO Remove once guides for 26.8 and 27.0 are updated (https://github.com/keycloak/keycloak/issues/55801)
+        attributes.put("links_securing-apps_nodejs-adapter_name", "Keycloak Node.js adapter (End-of-life)");
+        attributes.put("links_securing-apps_nodejs-adapter_url", "https://github.com/keycloak/keycloak-nodejs-connect");
     }
 
     @Override

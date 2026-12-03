@@ -169,23 +169,6 @@
                         </table>
                     </td>
                 </tr>
-
-                <tr>
-                    <td>Node.js <b>[DEPRECATED]</b></td>
-                    <td></td>
-                    <td>
-                        <table class="kc-table-downloads-inner">
-                            <tr>
-                                <td></td>
-                                <td>
-                                    <a href="https://www.npmjs.com/package/keycloak-connect/v/${nodejsLatestVersion.version}" target="_blank">
-                                        <i class="fa fa-link"></i> NPM
-                                    </a>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
             </table>
             <p><a href="${links.getLink('keys')}">Signing keys</a></p>
         </div>
