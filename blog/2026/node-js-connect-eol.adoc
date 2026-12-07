@@ -1,0 +1,26 @@
+:title: Keycloak Node.js Adapter End-of-Life
+:date: 2026-12-08
+:publish: true
+:author: Stian Thorgersen
+:summary: The Keycloak Node.js Adapter, deprecated in November 2022, has now reached end-of-life and is no longer supported
+
+The Keycloak Node.js Adapter has reached end-of-life and is no longer supported. No further releases will be made and
+the https://github.com/keycloak/keycloak-nodejs-connect[keycloak-nodejs-connect repository] has been
+archived.
+
+We had plans to find alternative libraries to recommend a migration path, but due to other priorities this never happened.
+As it's now gone more than 4 years since the adapter was deprecated we have made the decision to stop supporting it even
+though we have not provided a clear migration path.
+
+There are many alternative OpenID Connect and OAuth 2.0 libraries available for Node.js, which are all more feature
+rich that the Keycloak Node.js Adapter was.
+
+One challenge is those that are using Keycloak Authorization Services. If you are currently using the Keycloak Node.js Adapter
+with Keycloak Authorization Services there are a few options available:
+
+* If your application receives https://www.keycloak.org/docs/latest/authorization_services/index.html#_service_rpt_overview[requesting party token (RPT)]
+from upstream applications add support to your application to check the permissions in the token
+* If your application receives regular bearer tokens from upstream applications use https://www.keycloak.org/docs/latest/authorization_services/index.html#_service_obtaining_permissions[UMA endpoints] to obtain or check permissions.
+
+Keycloak also has experimental support for https://www.keycloak.org/securing-apps/authzen-authorization[AuthZEN APIs], which
+will in the future provide standard and simpler APIs to integrate Keycloak Authorization Services into applications.
