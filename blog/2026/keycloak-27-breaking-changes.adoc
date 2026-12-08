@@ -82,7 +82,7 @@ Most breaking changes are already deprecated in **Keycloak 26.8**, allowing you 
 
 The https://www.keycloak.org/nightly/[Keycloak nightly releases] contain the latest development version of Keycloak 27, including updated guides and documentation with migration steps as they become available.
 
-Keycloak 26.8 will be supported for six months after Keycloak 27 is released to help with migration.
+Keycloak 26.8 will be supported until September 30, 2027, providing 6 months support after the planned release of Keycloak 27.0.
 
 If you have questions or concerns about these changes, reach out through https://github.com/keycloak/keycloak/discussions[GitHub Discussions] or https://www.keycloak.org/community[community channels].
 
