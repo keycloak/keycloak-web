@@ -1,0 +1,89 @@
+:title: Breaking Changes in Keycloak 27: A Major Cleanup Release
+:date: 2026-12-08
+:publish: false
+:author: Stian Thorgersen
+:summary: Keycloak 27, scheduled for release in March 2027, removes long-deprecated features and APIs to streamline the platform.
+
+Keycloak 27 represents the first major version bump in several years. Scheduled for release in **March 2027**, this release removes deprecated features, cleans up legacy code, and streamlines the platform for better maintainability and performance.
+
+Over the years, Keycloak has accumulated deprecated features and APIs that were maintained for backward compatibility. While migration paths and deprecation notices have been provided, keeping these features indefinitely creates technical debt and complicates the codebase. Keycloak 27 removes what is no longer needed and focuses on the future.
+
+This post outlines the major breaking changes in Keycloak 27. For a complete list, see the link:https://github.com/orgs/keycloak/projects/64/views/1[Keycloak 27 Breaking Changes] project board on GitHub.
+
+== Significant breaking changes coming in Keycloak 27
+
+=== Fine-Grained Admin Permissions V1 removal
+
+Fine-Grained Admin Permissions V1 was introduced as a preview feature in 2017 but never reached full support due to security and usability concerns. Version 2 replaced it with a complete rewrite that provides better usability and centralized control for delegated administration within a realm.
+
+Fine-Grained Admin Permissions V2 became fully supported in May 2025. V1 was deprecated in early 2026 and will be removed in Keycloak 27.
+
+For more details, see the link:https://www.keycloak.org/2026/11/fgap-v1-removal[Planned Removal of Fine-Grained Admin Permissions V1 blog post] and the link:https://github.com/keycloak/keycloak/issues/44122[Remove Fine-Grained Admin Permissions v1 issue].
+
+=== Token Exchange V1 removal
+
+Token Exchange V1 was introduced as a preview feature in 2017 but never reached full support due to security and usability concerns.
+
+Standard Token Exchange was introduced in 2025 to replace internal-to-internal use cases. It provides a simpler approach using client configuration and client policies instead of Fine-Grained Admin Permissions, with better security controls.
+
+For cross-domain use cases, Token Exchange V1 provided non-standard mechanisms for internal-to-external and external-to-internal token exchanges. This custom approach lacks interoperability with standard client libraries and has insufficient security controls, resulting in overly broad client permissions.
+
+The JWT Authorization Grant (link:https://datatracker.ietf.org/doc/html/rfc7523[RFC 7523]) provides an improved approach for cross-domain token exchanges through link:https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/[OAuth Identity and Authorization Chaining Across Domains]. This standards-based approach offers better security controls, as both parties can enforce policies around the exchange.
+
+Token Exchange V1 also allows clients to impersonate users through a non-standard approach with minimal control over who can impersonate whom. Keycloak 27 will not include a direct replacement for this use case. However, impersonation can be achieved through a CIBA flow requiring end-user consent or through a custom token service with appropriate policies and controls. A future impersonation service may be introduced but will require robust controls for safe, fine-grained impersonation scenarios.
+
+See the link:https://www.keycloak.org/nightly/securing-apps/token-exchange-migration[Token Exchange Migration Guide] and link:https://github.com/keycloak/keycloak/issues/43151[Support use-cases from token exchange v1 issue] for migration information.
+
+=== Upgrade to PatternFly 6
+
+Keycloak's Login, Account, and Admin UIs currently use PatternFly 5. Keycloak 27 upgrades to PatternFly 6 to ensure UI dependencies remain supported throughout the Keycloak 27.x lifecycle.
+
+PatternFly 5 will only be supported until PatternFly 7 is released. The upgrade also moves from React 18, which is no longer in active support, to a newer React version.
+
+**Impact on custom themes:**
+
+The PatternFly 6 upgrade will break custom themes and require migration effort. The look and feel changes significantly between PatternFly 5 and 6.
+
+For more details, see the link:https://github.com/keycloak/keycloak/issues/33710[Upgrade to PatternFly 6 issue] on GitHub.
+
+=== OpenID Connect and OAuth 2.0
+
+Several custom extensions to OpenID Connect and OAuth 2.0 will be removed, including custom event mechanisms between Keycloak and clients, custom logout endpoints, the ability to return JWT for the introspection endpoint, and custom registration endpoints.
+
+Dynamic client registration will only support standard client metadata. Support for Keycloak-specific client representation, SAML clients, and adapter configurations will be removed.
+
+Several backward compatibility switches for OpenID Connect and OAuth 2.0 will be removed.
+
+=== Brokering
+
+The Twitter and Instagram identity brokers will be removed.
+
+Legacy client-initiated account linking endpoints will be removed, as they have been replaced by application-initiated actions.
+
+Token Exchange V1 internal-to-external support and Identity Brokering V1 APIs will be removed. Identity Brokering V2 APIs will be the only supported mechanism to retrieve external tokens from linked accounts.
+
+=== Keycloak Admin APIs and import/export
+
+Keycloak 27 will remove deprecated representations and fields from the Admin REST API. This cleanup affects Admin API contracts and realm import/export functionality.
+
+Stop using deprecated fields in Keycloak 26.8 to prepare for the upgrade. Review applications that use the Admin API and update code referencing deprecated representations or fields.
+
+For the complete list of removed representations and fields, see the link:https://github.com/keycloak/keycloak/issues/51613[Remove deprecated representations and representation fields issue] on GitHub.
+
+=== Supported OpenJDK versions
+
+Keycloak server will drop support for OpenJDK 17 and require at least OpenJDK 21. Keycloak client libraries will drop support for OpenJDK 8 and require at least OpenJDK 11.
+
+== Time to Prepare
+
+These breaking changes are announced well ahead of the March 2027 release to provide ample time for migration planning. If you use any of the features being removed, start your migration planning now.
+
+Most breaking changes are already deprecated in **Keycloak 26.8**, allowing you to begin migration work before Keycloak 27 is released.
+
+The https://www.keycloak.org/nightly/[Keycloak nightly releases] contain the latest development version of Keycloak 27, including updated guides and documentation with migration steps as they become available.
+
+Keycloak 26.8 will be supported for six months after Keycloak 27 is released to help with migration.
+
+If you have questions or concerns about these changes, reach out through https://github.com/keycloak/keycloak/discussions[GitHub Discussions] or https://www.keycloak.org/community[community channels].
+
+Thank you for being part of the Keycloak community.
