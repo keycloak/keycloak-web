@@ -1,0 +1,5 @@
+{
+    "name": "Cross-device Magic Link",
+    "description": "Passwordless sign-in by email link that also works when the link is opened on another device: the waiting page continues on its own once the link is confirmed. A three-digit code on both pages ties the link to the request, opening the link only shows a confirmation page so mail scanners sign nobody in, and mobile apps using AppAuth and PKCE are supported.",
+    "website": "https://github.com/YoussefAmri000X7/keycloak-magic-link"
+}
