@@ -17,6 +17,8 @@ guides:
     title: Admin API
   - id: authorization-services
     title: Authorization Services
+  - id: extensions
+    title: Extensions
   - id: migration
     title: Migration
 
