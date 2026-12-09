@@ -52,7 +52,9 @@ Several custom extensions to OpenID Connect and OAuth 2.0 will be removed, inclu
 
 Dynamic client registration will only support standard client metadata. Support for Keycloak-specific client representation, SAML clients, and adapter configurations will be removed.
 
-Several backward compatibility switches for OpenID Connect and OAuth 2.0 will be removed.
+Several backward compatibility switches for OpenID Connect and OAuth 2.0 will be removed. 
+
+The `Full scope allowed` switch will also be removed, so client administrators must explicitly configure role scope mappings for their clients, either directly or through assigned client scopes, to ensure that the appropriate roles are included in tokens.
 
 === Brokering
 
