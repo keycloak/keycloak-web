@@ -76,6 +76,10 @@ For the complete list of removed representations and fields, see the link:https:
 
 Keycloak server will drop support for OpenJDK 17 and require at least OpenJDK 21. Keycloak client libraries will drop support for OpenJDK 8 and require at least OpenJDK 11.
 
+=== Removal of deprecated Java classes and methods
+
+A number of deprecated Java classes and methods will be removed. These include classes and methods in public APIs used by custom extensions. The majority of these changes have been deprecated in 26.8 or earlier. To prepare your extensions for the release remove any use of deprecated classes and methods.
+
 == Time to Prepare
 
 These breaking changes are announced well ahead of the March 2027 release to provide ample time for migration planning. If you use any of the features being removed, start your migration planning now.
