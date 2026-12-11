@@ -1,0 +1,27 @@
+:title: sorona.xyz is not an authorized channel for Keycloak vulnerabilities
+:date: 2026-12-10
+:publish: true
+:author: The Keycloak team
+:summary: sorona.xyz lists Keycloak as a bounty program without our knowledge or authorization. Use our official security policy instead.
+
+We have been made aware that https://sorona.xyz[sorona.xyz] lists Keycloak as a bounty program.
+Keycloak has not authorized this listing, has no relationship with this platform, and does not recognize any bounty it advertises on our behalf.
+This statement stands regardless of whether Keycloak remains listed on the site at any given time: nothing prevents the platform from adding or re-adding a project without its knowledge or consent, so the absence of a listing on a given day is not evidence of authorization or its withdrawal.
+
+The site claims that after a submission it will "validate and reproduce it, then take it to the project's security team and coordinate the fix and disclosure."
+This is not true for Keycloak: to our knowledge, we have not received any vulnerability reports through sorona.xyz, and no one from the platform has contacted our security team.
+A researcher who reports a real Keycloak vulnerability there has no assurance that we will ever see it.
+
+sorona.xyz's own https://sorona.xyz/terms[submission terms] also raise concerns about how reports are handled.
+They state that "Submissions are not confidential to you. We control whether, when, and to whom a Submission is disclosed, shared, or sold…," and require researchers to agree "not to publicly disclose a Submission except as we permit."
+The platform grants itself a broad, sublicensable, and sellable license over every submission, and reserves the right to share submissions with unspecified third parties, including "customers, and intelligence partners."
+This is incompatible with coordinated disclosure, where the researcher, the affected project, and an agreed timeline stay in control of a report until a fix is available.
+
+== What to do instead
+
+Keycloak has one official channel for vulnerability reports: our link:https://www.keycloak.org/security[security policy].
+Report suspected vulnerabilities by email to keycloak-security@googlegroups.com, following the steps in that policy.
+We acknowledge reports within 7 business days and work with reporters through to a coordinated fix and disclosure.
+
+If you have already submitted a Keycloak vulnerability through sorona.xyz, please also report it directly to us through the channel above.
+We cannot act on a report we have not received, regardless of what any third-party platform may have told you.
