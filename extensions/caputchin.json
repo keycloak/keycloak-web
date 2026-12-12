@@ -1,0 +1,5 @@
+{
+    "name": "Caputchin for Keycloak",
+    "description": "A short human check on Keycloak sign-in, password reset and sign-up: a checkbox, an invisible check or a quick game. Collects no visitor IP addresses or fingerprints.",
+    "website": "https://github.com/Caputchin/caputchin-keycloak"
+}
