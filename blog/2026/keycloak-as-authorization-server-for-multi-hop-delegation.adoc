@@ -1,0 +1,450 @@
+:title: Keycloak as the Authorization Server for Multi-hop Delegation Chains in Agentic AI
+:date: 2026-12-05
+:publish: false
+:author: Takashi Norimatsu
+:summary: An end user asks an agent, which asks another agent, which calls an MCP server in another trust domain. This post shows how Keycloak acts as the authorization server for every hop of such a chain, using A2A, MCP, Token Exchange, JWT Authorization Grant, CIMD, Resource Indicators and Identity Chaining Across Domains.
+
+++++
+<#noparse>
+++++
+
+In agentic AI systems, a single request from an end user rarely stays with one component. An agent hands part of the
+work to another agent, and that agent calls tools exposed by an MCP server. The MCP server may even be run by another
+organization, in another trust domain. Each step is a *delegation*: some component acts on behalf of the user, for a
+specific task, towards a specific recipient.
+
+Each hop of such a chain needs an access token that answers three questions: **on behalf of whom**, **who is
+acting**, and **for which recipient**. Each token must also be valid for that hop only. A token issued for the first
+agent must never be replayed against the MCP server; the MCP Authorization specification explicitly forbids such
+*token passthrough*.
+
+This post shows how Keycloak can be the OAuth 2.0 authorization server for the whole chain. It walks through an
+example deployment on Keycloak 26.8, hop by hop, and then summarizes the Keycloak configuration it needs.
+
+== The specifications involved
+
+The chain combines the following specifications. Keycloak supports all of them except A2A, some fully and some as
+preview or experimental features.
+
+[cols="2,3,3",options="header"]
+|===
+| Specification | Role in the chain | Keycloak support
+
+| https://a2a-protocol.org/[Agent2Agent (A2A) protocol]
+| Agent-to-agent calls (Client Agent → Server Agent, Server Agent → Analyst Agent)
+| Not a Keycloak feature; Keycloak serves as a standard OAuth 2.0 authorization server (see below)
+
+| https://modelcontextprotocol.io/specification/latest/basic/authorization[Model Context Protocol (MCP) Authorization]
+| Agent-to-tool calls (Server Agent → MCP server), discovery through RFC 9728 protected resource metadata
+| Standard OAuth 2.1 / RFC 8414 metadata
+
+| https://datatracker.ietf.org/doc/html/rfc8693[OAuth 2.0 Token Exchange (RFC 8693)]
+| Each agent gets a new token for the next hop
+| Standard token exchange: supported. Token exchange delegation (`act` / `may_act`): preview (`token-exchange-delegation`)
+
+| https://datatracker.ietf.org/doc/html/rfc7523[JWT Authorization Grant (RFC 7523)]
+| Trust domain B accepts a token issued in trust domain A
+| Preview since Keycloak 26.5 (see https://www.keycloak.org/2026/01/jwt-authorization-grant[this post])
+
+| https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/[OAuth Client ID Metadata Document (CIMD)]
+| Clients are identified by the URL of a metadata document, with no prior registration
+| Experimental (`cimd`)
+
+| https://datatracker.ietf.org/doc/html/rfc8707[Resource Indicators (RFC 8707)]
+| Binds a token to exactly one resource server
+| Experimental (`resource-indicators`)
+
+| https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/[OAuth Identity and Authorization Chaining Across Domains]
+| Carries the user's identity from trust domain A to trust domain B
+| Token exchange + JWT Authorization Grant
+|===
+
+The chain also uses Keycloak's parameterized scopes (preview, `parameterized-scopes`) to record *which task* is
+delegated.
+
+=== What about A2A?
+
+A2A says that agents authenticate their callers with standard schemes. An agent declares them in the
+`securitySchemes` of its *Agent Card*, and OAuth 2.0 is one of the options. A2A does not say how the authorization
+server issues tokens, which scopes or claims to use, or how a token is carried to the next hop. Any standards-compliant
+OAuth 2.0 authorization server can therefore serve A2A, and Keycloak is one. Everything A2A-specific in this post
+lives in the agents' Agent Cards and in how each agent validates its tokens. On the Keycloak side, it is plain OAuth 2.0
+configuration.
+
+== The scenario
+
+The example implements this chain:
+
+----
+end user → Client Agent →(A2A)→ Server Agent / MCP client →(MCP)→ MCP Server
+----
+
+1. The end user, **alice**, gives a task to the **Client Agent**: "summarize my quarterly report".
+2. The Client Agent delegates the task over **A2A** to the **Server Agent**.
+3. The Server Agent, which is also an **MCP client**, calls the tool `get_quarterly_report` on an **MCP server**.
+   The MCP server is either in the same trust domain (MCP Server A) or in another trust domain (MCP Server B).
+4. Optionally, the Server Agent delegates part of the work, analyzing the report, over A2A to a third agent, the
+   **Analyst Agent**.
+
+++++
+</#noparse>
+++++
+
+image::${blogImages}/multi-hop-delegation/entities.svg[alt="Entities of the scenario: in trust domain A, Keycloak A, the Client Agent, the Server Agent, the Analyst Agent and MCP Server A; in trust domain B, Keycloak B and MCP Server B. A2A calls connect the agents, MCP calls go from the Server Agent to the MCP servers, and token requests go to Keycloak A and Keycloak B. Keycloak B trusts Keycloak A as an Identity Provider.", align=center, width=800]
+
+++++
+<#noparse>
+++++
+
+There are two trust domains, each with its own Keycloak:
+
+[cols="2,3,3",options="header"]
+|===
+| Entity | OAuth 2.0 role | Protocol role
+
+| End user (alice)
+| Resource owner; has an account in both domains
+| —
+
+| Client Agent
+| Confidential client of Keycloak A, registered by **CIMD**: its `client_id` is
+  `http://localhost:10002/client-metadata.json`, and it authenticates with `private_key_jwt`
+| A2A client
+
+| Server Agent
+| Resource server (audience `server-agent`) **and** confidential client `server-agent` that performs token exchanges
+| A2A server and MCP client
+
+| MCP Server A
+| Resource server of Keycloak A (audience `http://localhost:10003/mcp`)
+| MCP server
+
+| Analyst Agent
+| Resource server of Keycloak A (audience `analyst-agent`)
+| A2A server
+
+| Keycloak A (realm `a2a`)
+| Authorization server and security token service of trust domain A
+| —
+
+| Keycloak B (realm `reports`)
+| Authorization server of trust domain B; trusts Keycloak A as an Identity Provider
+| —
+
+| MCP Server B
+| Resource server of Keycloak B (audience `http://localhost:10005/mcp`)
+| MCP server
+|===
+
+All URLs in this post are from a local example deployment (Keycloak A on port 18080, Keycloak B on port 18081, the
+other components on ports 10001–10006). In production, every component would of course use HTTPS.
+
+The sequence below shows all the hops. Step numbers in the following sections refer to this diagram.
+
+++++
+</#noparse>
+++++
+
+image::${blogImages}/multi-hop-delegation/sequence.svg[alt="Sequence diagram of the chain: hop 1 from the Client Agent to the Server Agent with authorization code flow and PKCE; hop 2 from the Server Agent to MCP Server A with token exchange; the alternative hop 2 to MCP Server B in trust domain B with identity chaining; and hop 3 from the Server Agent to the Analyst Agent with token exchange."]
+
+++++
+<#noparse>
+++++
+
+== Hop 1: Client Agent → Server Agent (A2A)
+
+The Client Agent first reads the Server Agent's Agent Card (steps 2–3). The card's security part points to Keycloak A
+and lists the scopes the Server Agent requires:
+
+[source,json]
+----
+"securitySchemes": {
+  "keycloak": { "oauth2SecurityScheme": {
+    "oauth2MetadataUrl": "http://localhost:18080/realms/a2a/.well-known/oauth-authorization-server",
+    "flows": { "authorizationCode": {
+      "authorizationUrl": "http://localhost:18080/realms/a2a/protocol/openid-connect/auth",
+      "tokenUrl": "http://localhost:18080/realms/a2a/protocol/openid-connect/token",
+      "pkceRequired": true } } } }
+},
+"securityRequirements": [
+  { "schemes": { "keycloak": { "list": ["a2a-delegate", "a2a-task:process-task"] } } }
+]
+----
+
+The Client Agent then runs the authorization code flow with PKCE (steps 4–8).
+
+=== The Client Agent is a CIMD client
+
+The Client Agent is not registered in Keycloak A. Its `client_id` is a URL,
+`http://localhost:10002/client-metadata.json`, and the Client Agent serves its own metadata at that URL:
+
+[source,json]
+----
+{
+  "client_id": "http://localhost:10002/client-metadata.json",
+  "client_name": "Client Agent",
+  "redirect_uris": ["http://localhost:10002/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "private_key_jwt",
+  "scope": "openid profile a2a-delegate a2a-task",
+  "jwks": { "keys": [ { "kty": "RSA", "use": "sig", "alg": "RS256", "...": "..." } ] }
+}
+----
+
+When Keycloak A receives the authorization request, it fetches and checks the document, then registers the client
+(step 5). A client policy with the `client-id-metadata-document` executor controls which hosts are trusted and which
+properties are required. At the token endpoint, the Client Agent authenticates with a client assertion signed by the
+key from its document (step 7).
+
+The latest MCP authorization specification recommends this registration model, and it suits agents well: a new agent
+can take part without an administrator creating a client for it first.
+
+=== The token says what task is delegated
+
+`a2a-task` is a **parameterized client scope**: the client requests `a2a-task:process-task`, the consent screen
+shows "a2a-task: process-task", and a mapper puts the value in the `a2a_task` claim. The resulting hop-1 token
+(step 8) records the delegation:
+
+[source,json]
+----
+{
+  "iss": "http://localhost:18080/realms/a2a",
+  "sub": "<alice>",
+  "azp": "http://localhost:10002/client-metadata.json",
+  "aud": "server-agent",
+  "scope": "openid a2a-task:process-task a2a-delegate profile",
+  "a2a_task": "process-task"
+}
+----
+
+The Server Agent accepts the A2A `SendMessage` (step 9) only if `aud` is `server-agent`, the scope `a2a-delegate` is
+present and `a2a_task` matches its own skill.
+
+== Hop 2: Server Agent → MCP Server A (MCP)
+
+The Server Agent must not forward the hop-1 token to the MCP server, so it gets a new one.
+
+It first discovers the MCP server's authorization server as the MCP specification requires (step 10). An
+unauthenticated request returns `401` with a `resource_metadata` URL. The RFC 9728 protected resource metadata lists
+the `authorization_servers`, and the Server Agent then reads Keycloak's RFC 8414 metadata.
+
+It then performs a **standard token exchange** at Keycloak A (step 11), authenticated as `server-agent`:
+
+[source]
+----
+POST /realms/a2a/protocol/openid-connect/token
+grant_type=urn:ietf:params:oauth:grant-type:token-exchange
+subject_token=<hop-1 token>
+subject_token_type=urn:ietf:params:oauth:token-type:access_token
+requested_token_type=urn:ietf:params:oauth:token-type:access_token
+audience=http://localhost:10003/mcp
+resource=http://localhost:10003/mcp
+scope=mcp-tools
+----
+
+Keycloak checks that `server-agent` is in the subject token's audience, that the client may exchange tokens, and that
+the requested audience is reachable through its scopes. The MCP token (step 12) is issued for the MCP server only:
+
+[source,json]
+----
+{
+  "sub": "<alice>",
+  "azp": "server-agent",
+  "aud": "http://localhost:10003/mcp",
+  "scope": "mcp-tools profile"
+}
+----
+
+The MCP server checks that `aud` is its canonical URL and serves the tool call (steps 13–14). If the Server Agent
+sent the hop-1 token instead, the MCP server would reject it, because its audience is `server-agent`.
+
+=== Making the actor visible: Token Exchange Delegation
+
+With standard token exchange, the MCP token only shows the acting client in `azp`. With the preview feature
+**token exchange delegation**, the chain is explicit in the tokens:
+
+* The Client Agent also requests the parameterized scope `delegation:client:server-agent`. Alice explicitly consents
+  to "allow server-agent to act on your behalf", and the hop-1 token carries
+  `may_act: { client_id: server-agent }`.
+* An administrator grants `server-agent` the `delegate` permission with fine-grained admin permissions (FGAP v2).
+* The Server Agent sends its own service account token as `actor_token`, and the resulting MCP token carries the
+  RFC 8693 `act: { client_id: server-agent }` claim. The MCP server can now require that the call was delegated to a
+  specific actor.
+
+== Hop 2 across trust domains: Identity Chaining
+
+Now suppose the MCP server belongs to another organization: MCP Server B, protected by Keycloak B, which has its own
+user accounts. A token from Keycloak A is useless there. *OAuth Identity and Authorization Chaining Across Domains*
+solves this by combining two grants:
+
+1. **Discovery** (step 15). The protected resource metadata of MCP Server B names Keycloak B. Because this is not the
+   Server Agent's home authorization server (and Keycloak B is on its allow-list), it starts identity chaining.
+2. **Token exchange at Keycloak A** (steps 16–17). The same request as above, but with
+   `audience=http://localhost:18081/realms/reports` (Keycloak B's issuer) and `scope=access-domain-b`. Keycloak A
+   returns a short-lived JWT whose only audience is Keycloak B: the **JWT authorization grant**.
+3. **JWT Authorization Grant at Keycloak B** (steps 18–19), authenticated as Keycloak B's client `server-agent`:
++
+[source]
+----
+POST /realms/reports/protocol/openid-connect/token
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+assertion=<JWT authorization grant>
+scope=mcp-tools
+resource=http://localhost:10005/mcp
+----
++
+Keycloak B verifies the assertion with the keys of its Identity Provider `a2a`, which points to Keycloak A. It checks
+`iss`, the single `aud`, the expiry and that the `jti` is used only once. It then maps alice@A to alice@B through the
+pre-linked federated identity.
+4. **Resource indicator.** Because `resource-indicators` is enabled on Keycloak B, the issued token's `aud` is
+   exactly `http://localhost:10005/mcp`. A `resource` that is not registered for the client is rejected with
+   `invalid_grant`.
+5. **MCP call** (step 20) with the Keycloak B token, which has `iss` = Keycloak B, `sub` = alice@B and
+   `azp` = `server-agent`.
+
+The user is not involved at all. The trust is set up in advance by administrators: Keycloak B trusts Keycloak A as an
+Identity Provider with the JWT Authorization Grant enabled, `server-agent` at Keycloak B may use that Identity
+Provider, and alice's accounts are linked.
+
+NOTE: Identity chaining is not the only way to cross a domain boundary. With **MCP URL-mode elicitation**, MCP
+Server A itself calls a third-party API in trust domain B. It does so as a CIMD client of Keycloak B, with a
+`resource` indicator for that API, after the user has authorized it once in the browser. With the **Identity
+Assertion JWT Authorization Grant (ID-JAG)**, Keycloak B accepts a typed assertion bound to a specific client,
+resource and scope (experimental `identity-assertion-jwt`).
+
+== Hop 3: Server Agent → Analyst Agent (A2A)
+
+A chain does not have to stop at two hops. The Server Agent can delegate the analysis of the report to the Analyst
+Agent. It reads the Analyst Agent's Agent Card and exchanges the **hop-1 token** at Keycloak A again (steps 21–22),
+this time with `audience=analyst-agent` and `scope=a2a-delegate-analyst a2a-task:analyze-report`. It then calls the
+Analyst Agent over A2A (steps 23–24).
+
+Each hop's token now states who delegates what task to whom, on behalf of whom:
+
+[cols="2,2,2,2",options="header"]
+|===
+| Question | Hop 1: Client Agent → Server Agent | Hop 3: Server Agent → Analyst Agent | Claim
+
+| On behalf of whom | alice | alice | `sub`
+| Who delegates | Client Agent | `server-agent` | `azp` (with delegation: `act`)
+| What task | `process-task` | `analyze-report` | `a2a_task`
+| To whom | `server-agent` | `analyst-agent` (only) | `aud`
+| Issued by | Keycloak A (authorization code + PKCE) | Keycloak A (token exchange) | `iss`
+|===
+
+The Analyst Agent accepts only tokens whose `aud` is itself, whose `azp` is an allowed delegator and whose `a2a_task`
+is `analyze-report`. A token that delegates a different task is rejected.
+
+== Configuring Keycloak
+
+This section summarizes the configuration behind the example. Start both servers with the features it needs:
+
+[source,bash]
+----
+# Keycloak A
+bin/kc.sh start --features=token-exchange-delegation,parameterized-scopes,cimd,resource-indicators
+
+# Keycloak B
+bin/kc.sh start --features=cimd,resource-indicators
+----
+
+`token-exchange-delegation` is needed only for the `act` / `may_act` claims, and `cimd` on Keycloak B only if CIMD
+clients use it. The JWT Authorization Grant needs no feature flag in Keycloak 26.8.
+
+=== Keycloak A (realm `a2a`)
+
+[cols="1,3",options="header"]
+|===
+| Object | Configuration
+
+| Client policy for CIMD
+| Condition `client-id-uri` (scheme and trusted hosts of the client_id URLs) and executor
+  `client-id-metadata-document` (trusted domains, required properties such as `client_name` and `redirect_uris`,
+  confidential clients only).
+
+| Client `server-agent`
+| Confidential. Attribute `standard.token.exchange.enabled=true`. Optional client scopes `mcp-tools`,
+  `access-domain-b`, `a2a-task` and `a2a-delegate-analyst`. With delegation: service account enabled.
+
+| Audience clients
+| `http://localhost:10003/mcp` (MCP Server A), `analyst-agent` and `http://localhost:18081/realms/reports`
+  (Keycloak B's issuer). They have no flows; they exist so that they can be token audiences.
+
+| Client scopes with an audience mapper
+| `a2a-delegate` → `server-agent`, `mcp-tools` → `http://localhost:10003/mcp`, `a2a-delegate-analyst` →
+  `analyst-agent`, `access-domain-b` → Keycloak B's issuer.
+
+| Parameterized client scope `a2a-task`
+| `is.parameterized.scope=true`, type `custom` with a regular expression such as `^[a-z][a-z0-9-]{1,63}$`, not
+  repeatable. A *Parameterized Scope Parameter* mapper writes the value to the claim `a2a_task`.
+
+| Delegation (optional)
+| An FGAP v2 permission with scope `delegate` on users, whose policy names `server-agent` as the allowed actor.
+|===
+
+=== Keycloak B (realm `reports`)
+
+[cols="1,3",options="header"]
+|===
+| Object | Configuration
+
+| Identity Provider `a2a`
+| OpenID Connect provider pointing to Keycloak A (`issuer` and JWKS URL). **JWT Authorization Grant** enabled, assertion
+  reuse disallowed, maximum assertion expiration 300 seconds.
+
+| Client `server-agent`
+| Confidential. Attributes `oauth2.jwt.authorization.grant.enabled=true` and
+  `oauth2.jwt.authorization.grant.idp=a2a`. Optional client scope `mcp-tools`.
+
+| Audience client `http://localhost:10005/mcp`
+| No flows. Attribute `resource_url=http://localhost:10005/mcp`, so that it can be requested as an RFC 8707 resource.
+
+| Users
+| alice@B is linked to alice@A through a federated identity of the Identity Provider `a2a`.
+|===
+
+== Things to know
+
+Keycloak 26.8 behaves as follows in this setup:
+
+* **`resource` is ignored in token exchange.** Send `audience` as well; the audience comes from `audience` and the
+  audience mappers.
+* **A CIMD client cannot use token-endpoint-only grants.** Keycloak registers a CIMD client on an authorization
+  request. Token exchange, `jwt-bearer` or `client_credentials` requests from an unknown CIMD `client_id` fail with
+  `invalid_client`. A back-end agent such as the Server Agent is therefore a pre-registered client.
+* **`act` does not cross the domain boundary.** Keycloak B builds its token from its own client and scope
+  configuration, so the `act` claim of the JWT authorization grant is not carried over.
+* **Do not send `resource` in hop 1.** With `resource-indicators` enabled, `resource=<Server Agent URL>` would make
+  that URL the token's only audience, and the Server Agent could no longer exchange the token.
+
+CIMD and resource indicators are experimental, and token exchange delegation and parameterized scopes are preview
+features, so expect changes in later releases.
+
+== Conclusion
+
+A multi-hop delegation chain in agentic AI needs no special protocol. It needs an authorization server that:
+
+* issues tokens for each hop with the right audience, scope and task (authorization code + PKCE, parameterized scopes),
+* lets each agent swap its token for one for the next hop (Token Exchange, optionally with delegation semantics),
+* lets new clients join without manual registration (CIMD),
+* binds tokens to one resource (Resource Indicators), and
+* carries the user's identity into another trust domain (JWT Authorization Grant and Identity Chaining).
+
+Keycloak provides all of these today, some as preview or experimental features. A2A uses standard OAuth 2.0, so
+Keycloak can also be the authorization server for agent-to-agent calls.
+
+We would like to hear about your use cases. Share your feedback in the
+https://github.com/keycloak/keycloak/discussions[Keycloak GitHub discussions].
+
+== References
+
+* https://www.keycloak.org/securing-apps/token-exchange[Keycloak: Configuring and using token exchange]
+* https://www.keycloak.org/securing-apps/jwt-authorization-grant[Keycloak: JWT Authorization Grant]
+* https://www.keycloak.org/2026/01/jwt-authorization-grant[JWT Authorization Grant and Identity Chaining in Keycloak 26.5]
+* https://a2a-protocol.org/[Agent2Agent (A2A) protocol]
+* https://modelcontextprotocol.io/specification/latest/basic/authorization[MCP Authorization]
+
+++++
+</#noparse>
+++++
