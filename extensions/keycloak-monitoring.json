@@ -1,0 +1,5 @@
+{
+    "name": "Keycloak Monitoring Tool (KMT)",
+    "description": "Dashboard for one or more Keycloak servers: login events, health and alerts, plus security checks of realm, client and identity provider settings with a suggested fix per finding. Runs with read-only roles.",
+    "website": "https://github.com/DefensePoint/keycloak-monitoring"
+}
