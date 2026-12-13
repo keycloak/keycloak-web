@@ -1,0 +1,6 @@
+{
+    "name": "Switchyard for Keycloak",
+    "description": "Blue-green deployments for Keycloak: run the old and the new version side by side and keep users and sessions in sync. Switch traffic with one call, upgrade with zero downtime, and roll back the same way.",
+    "website": "https://www.switchyard-for-keycloak.org/",
+    "source": "https://github.com/ahus1/switchyard-for-keycloak"
+}
