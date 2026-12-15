@@ -1,0 +1,5 @@
+{
+  "name": "Keycloak Helm Chart Control Plane",
+  "description": "Helm chart for the Control Plane platform that runs two clustered Keycloak replicas over highly available PostgreSQL.",
+  "website": "https://docs.controlplane.com/template-catalog/templates/keycloak?utm_source=keycloak.org&utm_medium=community-projects&utm_campaign=upstream-keycloak"
+}
