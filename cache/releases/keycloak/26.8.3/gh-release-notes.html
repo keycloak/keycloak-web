@@ -1,0 +1,180 @@
+<div>
+    <h2>Highlights</h2>
+<div class="sect2">
+<h3 id="_security_and_standards">Security and Standards</h3>
+<div class="sect3">
+<h4 id="_par_discovery_respects_the_feature_flag">PAR discovery respects the feature flag</h4>
+<div class="paragraph">
+<p>When the <code>par</code> feature is disabled, OpenID Connect discovery no longer advertises the pushed authorization request endpoint, including its mTLS alias, or <code>require_pushed_authorization_requests</code>.
+Discovery metadata is unchanged when PAR is enabled.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_saml_onetimeuse_condition_enforced_for_identity_brokering">SAML OneTimeUse condition enforced for identity brokering</h4>
+<div class="paragraph">
+<p>When an external SAML identity provider issues an assertion with a <code>OneTimeUse</code> condition, Keycloak now rejects any later attempt to present the same assertion, as required by the SAML 2.0 specification.
+This protects brokered logins against assertion replay, in particular in IdP-initiated flows where no <code>InResponseTo</code> binding is available.
+How long a consumed assertion is remembered is bounded by the new <strong>OneTimeUse maximum age</strong> setting of the SAML identity provider, which defaults to 1 hour.</p>
+</div>
+<div class="paragraph">
+<p>For detailed upgrade instructions, <a href="https://www.keycloak.org/docs/latest/upgrading/index.html">review the upgrading guide</a>.</p>
+</div>
+</div>
+</div>
+<h2>Upgrading</h2>
+<p>Before upgrading refer to <a href="https://www.keycloak.org/docs/latest/upgrading/#migration-changes">the migration guide</a> for a complete list of changes.</p>
+
+<h2>All resolved issues</h2>
+
+<h3>Security fixes</h3>
+<ul>
+<li><a href="https://github.com/keycloak/keycloak/issues/51782">#51782</a> [CVE-2026-18967] SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53157">#53157</a> [CVE-2026-97176] Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53545">#53545</a> [CVE-2026-105302] SECURITY] Keycloak 26.7.3: User Session Note mapper exposes upstream access tokens to managed clients <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53751">#53751</a> CVE-2026-107604: Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53937">#53937</a> [CVE-2026-109082] [SECURITY] CIBA confidential-only contract not enforced — public clients obtain user access tokens end-to-end <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54244">#54244</a> [CVE-2026-114438] Update User Locale can bypass required OTP enrollment <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54340">#54340</a> [CVE-2026-116470] [Security] Keycloak 26.8.x: SCIM user listing returns all users&#39; PII without per-user VIEW authorization <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54341">#54341</a> [CVE-2026-116468] Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000) <code>admin/fine-grained-permissions</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54380">#54380</a> [CVE-2026-117627] JWT Authorization Grant bypasses identity provider login restrictions <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54381">#54381</a> [CVE-2026-117859] Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54382">#54382</a> [CVE-2026-117688] [Security] Incomplete fix: DCR RAT-controlled Vault reference exposes plaintext secrets <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54414">#54414</a> [CVE-2026-118030] HOTP Race Condition — Single OTP Code Reused for Multiple Concurrent Logins <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54452">#54452</a> [CVE-2026-118947] Authorization Bypass via UMA Registration <code>authorization-services</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54460">#54460</a> [CVE-2026-118959] Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1) <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54485">#54485</a> [CVE-2026-119605] Forged authorization code lets any client detach another client&#39;s client session (token endpoint) <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54857">#54857</a> CVE-2026-119210 org.mariadb.jdbc:mariadb-java-client <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54858">#54858</a> CVE-2026-119276 org.mariadb.jdbc:mariadb-java-client <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54859">#54859</a> CVE-2026-119281 org.mariadb.jdbc:mariadb-java-client <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54860">#54860</a> CVE-2026-119280 org.mariadb.jdbc:mariadb-java-client <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54871">#54871</a> CVE-2026-110261 org.ow2.asm:asm <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54872">#54872</a> CVE-2026-110260 org.ow2.asm:asm <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54873">#54873</a> CVE-2026-110257 org.ow2.asm:asm <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54874">#54874</a> CVE-2026-110263 org.ow2.asm:asm <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54875">#54875</a> CVE-2026-110258 org.ow2.asm:asm <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54876">#54876</a> CVE-2026-107314 org.postgresql:postgresql <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54877">#54877</a> CVE-2026-107315 org.postgresql:postgresql <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54879">#54879</a> CVE-2026-119277 org.mariadb.jdbc:mariadb-java-client <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54880">#54880</a> CVE-2026-110879 com.fasterxml.jackson.core:jackson-databind <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54881">#54881</a> CVE-2026-118489 io.vertx:vertx-web-client <code>dependencies</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56242">#56242</a> [CVE-2026-135100]  Client registration lets manage-clients disable fine-grained admin permissions </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56243">#56243</a> [CVE-2026-133222]  Link-only identity provider bypass via legacy external-to-internal token exchange </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56244">#56244</a> [CVE-2026-127227]  Account takeover in 26.8.2: post-broker login flag is not bound to the user who completed it </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56245">#56245</a> [CVE-2026-133434]  Client registration accepts bearer tokens after realm revocation, user disable, and client disable </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56246">#56246</a> [CVE-2026-133431]  Privilege escalation: &quot;impersonation&quot; role can impersonate administrators of other realms </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56247">#56247</a> [CVE-2026-133227]  Unicode email domain canonicalization mismatch delivers password reset and required action emails to a different registrable domain </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56248">#56248</a> [CVE-2026-114461]  Authentication Bypass to 0-click Account Takeover in Keycloak WebAuthn Passwordless Authenticator </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/56249">#56249</a> [CVE-2026-112206]  Unauthenticated heap exhaustion through pushed authorization requests (raw form map retained) </li>
+</ul>
+
+<h3>Weaknesses</h3>
+<ul>
+<li><a href="https://github.com/keycloak/keycloak/issues/50982">#50982</a> Secure redirect URI policy can be bypassed for retained post-logout redirects via partial update <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53058">#53058</a> Organization invitation redirectUrl is not validated against the account client allowlist, leaking a new user&#39;s authorization code <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53927">#53927</a> ECDSA JWS signatures with trailing bytes are accepted as valid <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54046">#54046</a> Trusted Hosts client registration policy does not constrain post_logout_redirect_uris <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54122">#54122</a> SAML endpoint /realms/{realm}/protocol/saml responses are served without browser security headers (clickjacking, no CSP) <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54151">#54151</a> Realm-level default client scope endpoints accept manage-clients instead of manage-realm <code>admin/rbac</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54271">#54271</a> Kerberos realm in login username is not validated against provider configuration (defense-in-depth hardening) <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54284">#54284</a> Detect and expose clock skew between Keycloak cluster nodes within a cluster <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54339">#54339</a> SAML ForceAuthn requirement lost on authentication flow restart (skip_logout=true): SAML Response issued from SSO cookie without re-authentication (26.8.1) <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54368">#54368</a> [Security] Federated identity cache-key collision can select another user <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54484">#54484</a> Refresh-Token Validation Ignores Logout State <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54752">#54752</a> Document that non-browser authentication grants do not manage ACR or LoA <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54916">#54916</a> Organization isolation bypass - nested organization groups can be re-parented under realm groups by a manage-users admin <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54917">#54917</a> jboss-logging event listener: unescaped backslash lets an unauthenticated user forge fields in event log lines <code>events</code></li>
+</ul>
+
+
+
+
+<h3>Enhancements</h3>
+<ul>
+<li><a href="https://github.com/keycloak/keycloak/issues/33624">#33624</a> Add support for selecting OpenTracing propagators <code>observability</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/46325">#46325</a> Enforce SAML OneTimeUse Condition to Prevent Assertion Replay <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54539">#54539</a> Support KEYCLOAK_JDBC_PING2 in custom JGroups stacks by injecting the connection factory <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54625">#54625</a> Upgrade Node.js used for the JS build to the latest 24.x release <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54740">#54740</a> Make OIDCIdentityProvider.BROKER_NONCE_PARAM public <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54757">#54757</a> Document the provider factory lifecycle and dependsOn() in the Server Developer Guide <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54829">#54829</a> Log multi-line output of the managed Keycloak server in the test framework as a single record </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55015">#55015</a> Skip authentication session expiration for realms without authentication sessions <code>storage</code></li>
+</ul>
+
+<h3>Bugs</h3>
+<ul>
+<li><a href="https://github.com/keycloak/keycloak/issues/49240">#49240</a> Restrict client private key access to require configure/manage permission <code>admin/rbac</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49601">#49601</a> SAML adapter ignores turnOffChangeSessionIdOnLogin in DeploymentBuilder <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52029">#52029</a> Admin Console: Cache policy values are truncated for custom User Federation providers <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52068">#52068</a> Flaky test: org.keycloak.testsuite.webauthn.WebAuthnPropertyTest#timeout <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52744">#52744</a> Current user undefined for test emails in non-master realms <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52825">#52825</a> connectTimeout and socketTimeout not set for AWS JDBC Wrapper PostgreSQL connections <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52875">#52875</a> Readiness probe can hang indefinitely and exhaust the dedicated health-check executor when an Oracle DB connection goes stale <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53482">#53482</a> JGroups TCP graceful close logs ERROR with mTLS: &quot;closing inbound before receiving peer&#39;s close_notify&quot; <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53633">#53633</a> Argon2 policyCheck ignores realm hashIterations, so every login triggers a password re-hash <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53636">#53636</a> IdpLinkAction fires error event with dynamic message instead of bounded error constant <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53729">#53729</a> [26.8.0] Startup fails reading generated data/keycloak-truststore.p12: &quot;Cannot find any provider supporting PBEWithSHA1AndRC2_40&quot; (writer/reader crypto-provider mismatch, regression vs 26.7.3) <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53989">#53989</a> Last sync time of a user storage provider is no longer returned by the admin API since lastSync was split into lastSync_FULL / lastSync_CHANGED <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54014">#54014</a> SessionExpirationPredicates uses seconds vs milliseconds, expired sessions linger in listings <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54016">#54016</a> Admin console shows AES key size 32 for pre-26.7 aes-generated providers, and Save silently replaces the 128-bit key <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54040">#54040</a> DefaultLockingBruteForceProtector acquires JVM-level lock on read-only admin paths <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54068">#54068</a> Server Admin Guide Upstream formatting issue blocks downstream build <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54072">#54072</a> Metadata-only PUT generates a missing secret for an existing bearer-only broker client <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54126">#54126</a> Option description truncated at first period in qualified names, paths, and abbreviations <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54128">#54128</a> AsciiDoc rendering issues: wildcard in code spans and missing section anchors <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54130">#54130</a> OID4VCI Pre-Authorized Code Flow has inconsistent conditional rendering across docs <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54131">#54131</a> Flaky test: WebAuthnOtherSettingsTest.apiNotAllowedErrorMessage fails with cookie_not_found before registration <code>authentication/webauthn</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54162">#54162</a> Recovery Codes heading rendered as plain text in Server Administration Guide <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54176">#54176</a> Do not assign CURRENT_AUTHENTICATION_EXECUTION on fork <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54195">#54195</a> Cached organization returns identity provider models bound to the session that loaded it (&quot;Session not bound to a realm&quot;) <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54202">#54202</a> Flaky Admin UI E2E test: Realm roles &#39;should fail creating realm role&#39; <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54206">#54206</a> Maven dependency download failures cause flaky CI jobs <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54209">#54209</a> Resetting time offset for caches fails when the testing TimeService was not enabled <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54211">#54211</a> Test framework requests intermittently fail with NoHttpResponseException <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54213">#54213</a> Windows Quarkus distribution tests intermittently miss expected error output <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54215">#54215</a> Flaky Admin UI E2E test: user profile test fails waiting for add-user button <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54218">#54218</a> Admin UI tables briefly show the empty state before loading starts <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54221">#54221</a> Flaky Admin UI E2E tests: mapper name is entered into the wrong field <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54223">#54223</a> WindowsServiceDistTest.testServiceLifecycle is flaky as the service stop depends on Procrun terminating the process tree <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54240">#54240</a> Concurrent &quot;insert … on conflict&quot; upserts fail with a unique constraint violation on SQL Server and Oracle <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54245">#54245</a> Custom OIDC identity providers parse email_verified from validated tokens when not pre-populated in context <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54258">#54258</a> Flaky test: AbstractJWTAuthorizationGrantTest.testExpiredAssertion <code>token-exchange/federated</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54262">#54262</a> Flaky Admin UI E2E test: client profile &#39;Check deleting the client profile&#39; does not find the delete menu item <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54285">#54285</a> Restored Wireit cache can produce a themes-vendor jar without React files <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54290">#54290</a> Flaky test: Admin UI E2E &quot;should persist values after page refresh&quot; (oid4vci-attributes) <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54300">#54300</a> Realm display name placeholder not parsed in web page title <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54321">#54321</a> Concurrent first start against an empty database can fail with: relation &quot;databasechangelog&quot; already exists <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54344">#54344</a> IdP first-broker-login creates user without IdP link when prompt=login re-authenticates as a different user <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54355">#54355</a> Flaky job: Helm chart lint and smoke render fails with broken pipe in operator-ci <code>operator</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54364">#54364</a> Keycloak does not log RuntimeException during JWT Client Authentication <code>observability</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54398">#54398</a> FIPS tests failing: Could not transfer artifact / Could not generate keypair for algorithm: X25519MLKEM768 <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54404">#54404</a> Manual migration export on an empty database fails: IDX_USER_SESSION_EXPIRATION_CREATED is re-created without the old index being dropped (26.8.0) <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54423">#54423</a> Flaky Windows CI build: download of Kiota binary fails and is not cached <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54425">#54425</a> Flaky Operator CI: Test OLM installation fails pushing to Minikube registry with connection refused <code>operator</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54442">#54442</a> Account UI and Admin UI E2E jobs start tests before Keycloak is ready <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54455">#54455</a> kc.sh build selects extensions from previously persisted features, not the new --features <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54489">#54489</a> NullPointerException in CachedRole composites loader when a cached role was removed <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54510">#54510</a> Custom Hibernate dialects discard DialectResolutionInfo, disabling supported database capabilities <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54538">#54538</a> Cached UserAdapter.getGroupsStream() returns a partial group list when a cached group no longer exists <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54565">#54565</a> SCIM: PATCH on a group does not update meta.lastModified <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54589">#54589</a> External links check fails due to Weblate <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54600">#54600</a> Realm updates not propagated to all nodes of a 2-node cluster (realm cache invalidation not applied on one node), persists for minutes, fixed only by restart <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54605">#54605</a> PAR remains advertised in the OIDC Discovery even when disabled <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54716">#54716</a> Should save several allowed Kerberos realms test is flaky <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54764">#54764</a> External links check fails on release/26.8, 26.6 and 26.4 because link-ignore fixes were not backported <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54775">#54775</a> Trust Email is not applied when the IdP sends an email with uppercase letters and Review Profile is shown <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54831">#54831</a> Test realms define an unreachable adminUrl that causes connection refused warnings on logout <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54836">#54836</a> DatabaseIndexChecker logs a warning for every index when db-schema case differs from the actual schema <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54886">#54886</a> Session expiration task issues ~37x more SELECTs per realm since 26.8.0 (64 session buckets), causing constant DB load with many realms <code>storage</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/54998">#54998</a> Should save several allowed Kerberos realms test times out <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55028">#55028</a> Deferred password re-hash overwrites a credential that changed after it was validated <code>authentication</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55058">#55058</a> SCIM custom attribute lookup fails with NPE when a user profile attribute has no annotations <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55084">#55084</a> Flaky test: Admin UI E2E advanced.spec.ts &#39;Clustering&#39; fails with &#39;Table row item not found&#39; <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55172">#55172</a> Flaky test: VerifyProfileTest#testCustomValidationLastName fails in Forms IT (firefox) <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55238">#55238</a> ClockSkewTimestampSample is missing from the ProtoStream schema <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55241">#55241</a> Flaky test: OrganizationInvitationTokenTest reads browser and server state before the request completes <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55267">#55267</a> Keycloak sends UTF-8 email when the SMTP server does not advertise SMTPUTF8 <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55514">#55514</a> Admin and account consoles fail in product builds: theme-resources.ftl not found <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/55773">#55773</a> StoreModelTests shutdown race in jpa-federation-backward+infinispan <code>ci</code></li>
+</ul>
+
+</div>

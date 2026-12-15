@@ -1,0 +1,953 @@
+[ {
+  "number" : 33624,
+  "repository" : "keycloak",
+  "title" : "Add support for selecting OpenTracing propagators",
+  "kind" : "enhancement",
+  "area" : "observability",
+  "url" : "https://github.com/keycloak/keycloak/issues/33624"
+}, {
+  "number" : 46325,
+  "repository" : "keycloak",
+  "title" : "Enforce SAML OneTimeUse Condition to Prevent Assertion Replay",
+  "kind" : "enhancement",
+  "area" : "identity-brokering",
+  "url" : "https://github.com/keycloak/keycloak/issues/46325"
+}, {
+  "number" : 49240,
+  "repository" : "keycloak",
+  "title" : "Restrict client private key access to require configure/manage permission",
+  "kind" : "bug",
+  "area" : "admin/rbac",
+  "url" : "https://github.com/keycloak/keycloak/issues/49240"
+}, {
+  "number" : 49601,
+  "repository" : "keycloak",
+  "title" : "SAML adapter ignores turnOffChangeSessionIdOnLogin in DeploymentBuilder",
+  "kind" : "bug",
+  "area" : "saml",
+  "url" : "https://github.com/keycloak/keycloak/issues/49601"
+}, {
+  "number" : 50982,
+  "repository" : "keycloak",
+  "title" : "Secure redirect URI policy can be bypassed for retained post-logout redirects via partial update",
+  "kind" : "weakness",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/50982"
+}, {
+  "number" : 51782,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-18967] SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow",
+  "kind" : "cve",
+  "area" : "saml",
+  "url" : "https://github.com/keycloak/keycloak/issues/51782"
+}, {
+  "number" : 52029,
+  "repository" : "keycloak",
+  "title" : "Admin Console: Cache policy values are truncated for custom User Federation providers",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/52029"
+}, {
+  "number" : 52068,
+  "repository" : "keycloak",
+  "title" : "Flaky test: org.keycloak.testsuite.webauthn.WebAuthnPropertyTest#timeout",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/52068"
+}, {
+  "number" : 52744,
+  "repository" : "keycloak",
+  "title" : "Current user undefined for test emails in non-master realms",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/52744"
+}, {
+  "number" : 52825,
+  "repository" : "keycloak",
+  "title" : "connectTimeout and socketTimeout not set for AWS JDBC Wrapper PostgreSQL connections",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/52825"
+}, {
+  "number" : 52875,
+  "repository" : "keycloak",
+  "title" : "Readiness probe can hang indefinitely and exhaust the dedicated health-check executor when an Oracle DB connection goes stale",
+  "kind" : "bug",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/52875"
+}, {
+  "number" : 53058,
+  "repository" : "keycloak",
+  "title" : "Organization invitation redirectUrl is not validated against the account client allowlist, leaking a new user's authorization code",
+  "kind" : "weakness",
+  "area" : "organizations",
+  "url" : "https://github.com/keycloak/keycloak/issues/53058"
+}, {
+  "number" : 53157,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-97176] Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/53157"
+}, {
+  "number" : 53482,
+  "repository" : "keycloak",
+  "title" : "JGroups TCP graceful close logs ERROR with mTLS: \"closing inbound before receiving peer's close_notify\"",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/53482"
+}, {
+  "number" : 53545,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-105302] SECURITY] Keycloak 26.7.3: User Session Note mapper exposes upstream access tokens to managed clients",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/53545"
+}, {
+  "number" : 53633,
+  "repository" : "keycloak",
+  "title" : "Argon2 policyCheck ignores realm hashIterations, so every login triggers a password re-hash",
+  "kind" : "bug",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/53633"
+}, {
+  "number" : 53636,
+  "repository" : "keycloak",
+  "title" : "IdpLinkAction fires error event with dynamic message instead of bounded error constant",
+  "kind" : "bug",
+  "area" : "identity-brokering",
+  "url" : "https://github.com/keycloak/keycloak/issues/53636"
+}, {
+  "number" : 53729,
+  "repository" : "keycloak",
+  "title" : "[26.8.0] Startup fails reading generated data/keycloak-truststore.p12: \"Cannot find any provider supporting PBEWithSHA1AndRC2_40\" (writer/reader crypto-provider mismatch, regression vs 26.7.3)",
+  "kind" : "bug",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/53729"
+}, {
+  "number" : 53751,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-107604: Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/53751"
+}, {
+  "number" : 53927,
+  "repository" : "keycloak",
+  "title" : "ECDSA JWS signatures with trailing bytes are accepted as valid",
+  "kind" : "weakness",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/53927"
+}, {
+  "number" : 53937,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-109082] [SECURITY] CIBA confidential-only contract not enforced — public clients obtain user access tokens end-to-end",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/53937"
+}, {
+  "number" : 53989,
+  "repository" : "keycloak",
+  "title" : "Last sync time of a user storage provider is no longer returned by the admin API since lastSync was split into lastSync_FULL / lastSync_CHANGED",
+  "kind" : "bug",
+  "area" : "core",
+  "url" : "https://github.com/keycloak/keycloak/issues/53989"
+}, {
+  "number" : 54014,
+  "repository" : "keycloak",
+  "title" : "SessionExpirationPredicates uses seconds vs milliseconds, expired sessions linger in listings",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54014"
+}, {
+  "number" : 54016,
+  "repository" : "keycloak",
+  "title" : "Admin console shows AES key size 32 for pre-26.7 aes-generated providers, and Save silently replaces the 128-bit key",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54016"
+}, {
+  "number" : 54040,
+  "repository" : "keycloak",
+  "title" : "DefaultLockingBruteForceProtector acquires JVM-level lock on read-only admin paths",
+  "kind" : "bug",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/54040"
+}, {
+  "number" : 54046,
+  "repository" : "keycloak",
+  "title" : "Trusted Hosts client registration policy does not constrain post_logout_redirect_uris",
+  "kind" : "weakness",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54046"
+}, {
+  "number" : 54068,
+  "repository" : "keycloak",
+  "title" : "Server Admin Guide Upstream formatting issue blocks downstream build",
+  "kind" : "bug",
+  "area" : "docs",
+  "url" : "https://github.com/keycloak/keycloak/issues/54068"
+}, {
+  "number" : 54072,
+  "repository" : "keycloak",
+  "title" : "Metadata-only PUT generates a missing secret for an existing bearer-only broker client",
+  "kind" : "bug",
+  "area" : "admin/api",
+  "url" : "https://github.com/keycloak/keycloak/issues/54072"
+}, {
+  "number" : 54122,
+  "repository" : "keycloak",
+  "title" : "SAML endpoint /realms/{realm}/protocol/saml responses are served without browser security headers (clickjacking, no CSP)",
+  "kind" : "weakness",
+  "area" : "saml",
+  "url" : "https://github.com/keycloak/keycloak/issues/54122"
+}, {
+  "number" : 54126,
+  "repository" : "keycloak",
+  "title" : "Option description truncated at first period in qualified names, paths, and abbreviations",
+  "kind" : "bug",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/54126"
+}, {
+  "number" : 54128,
+  "repository" : "keycloak",
+  "title" : "AsciiDoc rendering issues: wildcard in code spans and missing section anchors",
+  "kind" : "bug",
+  "area" : "docs",
+  "url" : "https://github.com/keycloak/keycloak/issues/54128"
+}, {
+  "number" : 54130,
+  "repository" : "keycloak",
+  "title" : "OID4VCI Pre-Authorized Code Flow has inconsistent conditional rendering across docs",
+  "kind" : "bug",
+  "area" : "oid4vc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54130"
+}, {
+  "number" : 54131,
+  "repository" : "keycloak",
+  "title" : "Flaky test: WebAuthnOtherSettingsTest.apiNotAllowedErrorMessage fails with cookie_not_found before registration",
+  "kind" : "bug",
+  "area" : "authentication/webauthn",
+  "url" : "https://github.com/keycloak/keycloak/issues/54131"
+}, {
+  "number" : 54151,
+  "repository" : "keycloak",
+  "title" : "Realm-level default client scope endpoints accept manage-clients instead of manage-realm",
+  "kind" : "weakness",
+  "area" : "admin/rbac",
+  "url" : "https://github.com/keycloak/keycloak/issues/54151"
+}, {
+  "number" : 54162,
+  "repository" : "keycloak",
+  "title" : "Recovery Codes heading rendered as plain text in Server Administration Guide",
+  "kind" : "bug",
+  "area" : "docs",
+  "url" : "https://github.com/keycloak/keycloak/issues/54162"
+}, {
+  "number" : 54176,
+  "repository" : "keycloak",
+  "title" : "Do not assign CURRENT_AUTHENTICATION_EXECUTION on fork",
+  "kind" : "bug",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/54176"
+}, {
+  "number" : 54195,
+  "repository" : "keycloak",
+  "title" : "Cached organization returns identity provider models bound to the session that loaded it (\"Session not bound to a realm\")",
+  "kind" : "bug",
+  "area" : "organizations",
+  "url" : "https://github.com/keycloak/keycloak/issues/54195"
+}, {
+  "number" : 54202,
+  "repository" : "keycloak",
+  "title" : "Flaky Admin UI E2E test: Realm roles 'should fail creating realm role'",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54202"
+}, {
+  "number" : 54206,
+  "repository" : "keycloak",
+  "title" : "Maven dependency download failures cause flaky CI jobs",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54206"
+}, {
+  "number" : 54209,
+  "repository" : "keycloak",
+  "title" : "Resetting time offset for caches fails when the testing TimeService was not enabled",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/54209"
+}, {
+  "number" : 54211,
+  "repository" : "keycloak",
+  "title" : "Test framework requests intermittently fail with NoHttpResponseException",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/54211"
+}, {
+  "number" : 54213,
+  "repository" : "keycloak",
+  "title" : "Windows Quarkus distribution tests intermittently miss expected error output",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/54213"
+}, {
+  "number" : 54215,
+  "repository" : "keycloak",
+  "title" : "Flaky Admin UI E2E test: user profile test fails waiting for add-user button",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54215"
+}, {
+  "number" : 54218,
+  "repository" : "keycloak",
+  "title" : "Admin UI tables briefly show the empty state before loading starts",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54218"
+}, {
+  "number" : 54221,
+  "repository" : "keycloak",
+  "title" : "Flaky Admin UI E2E tests: mapper name is entered into the wrong field",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54221"
+}, {
+  "number" : 54223,
+  "repository" : "keycloak",
+  "title" : "WindowsServiceDistTest.testServiceLifecycle is flaky as the service stop depends on Procrun terminating the process tree",
+  "kind" : "bug",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/54223"
+}, {
+  "number" : 54240,
+  "repository" : "keycloak",
+  "title" : "Concurrent \"insert … on conflict\" upserts fail with a unique constraint violation on SQL Server and Oracle",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54240"
+}, {
+  "number" : 54244,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-114438] Update User Locale can bypass required OTP enrollment",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/54244"
+}, {
+  "number" : 54245,
+  "repository" : "keycloak",
+  "title" : "Custom OIDC identity providers parse email_verified from validated tokens when not pre-populated in context",
+  "kind" : "bug",
+  "area" : "identity-brokering",
+  "url" : "https://github.com/keycloak/keycloak/issues/54245"
+}, {
+  "number" : 54258,
+  "repository" : "keycloak",
+  "title" : "Flaky test: AbstractJWTAuthorizationGrantTest.testExpiredAssertion",
+  "kind" : "bug",
+  "area" : "token-exchange/federated",
+  "url" : "https://github.com/keycloak/keycloak/issues/54258"
+}, {
+  "number" : 54262,
+  "repository" : "keycloak",
+  "title" : "Flaky Admin UI E2E test: client profile 'Check deleting the client profile' does not find the delete menu item",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54262"
+}, {
+  "number" : 54271,
+  "repository" : "keycloak",
+  "title" : "Kerberos realm in login username is not validated against provider configuration (defense-in-depth hardening)",
+  "kind" : "weakness",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/54271"
+}, {
+  "number" : 54284,
+  "repository" : "keycloak",
+  "title" : "Detect and expose clock skew between Keycloak cluster nodes within a cluster",
+  "kind" : "weakness",
+  "area" : "core",
+  "url" : "https://github.com/keycloak/keycloak/issues/54284"
+}, {
+  "number" : 54285,
+  "repository" : "keycloak",
+  "title" : "Restored Wireit cache can produce a themes-vendor jar without React files",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54285"
+}, {
+  "number" : 54290,
+  "repository" : "keycloak",
+  "title" : "Flaky test: Admin UI E2E \"should persist values after page refresh\" (oid4vci-attributes)",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54290"
+}, {
+  "number" : 54300,
+  "repository" : "keycloak",
+  "title" : "Realm display name placeholder not parsed in web page title",
+  "kind" : "bug",
+  "area" : "login/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54300"
+}, {
+  "number" : 54321,
+  "repository" : "keycloak",
+  "title" : "Concurrent first start against an empty database can fail with: relation \"databasechangelog\" already exists",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54321"
+}, {
+  "number" : 54339,
+  "repository" : "keycloak",
+  "title" : "SAML ForceAuthn requirement lost on authentication flow restart (skip_logout=true): SAML Response issued from SSO cookie without re-authentication (26.8.1)",
+  "kind" : "weakness",
+  "area" : "saml",
+  "url" : "https://github.com/keycloak/keycloak/issues/54339"
+}, {
+  "number" : 54340,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-116470] [Security] Keycloak 26.8.x: SCIM user listing returns all users' PII without per-user VIEW authorization",
+  "kind" : "cve",
+  "area" : "scim",
+  "url" : "https://github.com/keycloak/keycloak/issues/54340"
+}, {
+  "number" : 54341,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-116468] Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)",
+  "kind" : "cve",
+  "area" : "admin/fine-grained-permissions",
+  "url" : "https://github.com/keycloak/keycloak/issues/54341"
+}, {
+  "number" : 54344,
+  "repository" : "keycloak",
+  "title" : "IdP first-broker-login creates user without IdP link when prompt=login re-authenticates as a different user",
+  "kind" : "bug",
+  "area" : "identity-brokering",
+  "url" : "https://github.com/keycloak/keycloak/issues/54344"
+}, {
+  "number" : 54355,
+  "repository" : "keycloak",
+  "title" : "Flaky job: Helm chart lint and smoke render fails with broken pipe in operator-ci",
+  "kind" : "bug",
+  "area" : "operator",
+  "url" : "https://github.com/keycloak/keycloak/issues/54355"
+}, {
+  "number" : 54364,
+  "repository" : "keycloak",
+  "title" : "Keycloak does not log RuntimeException during JWT Client Authentication",
+  "kind" : "bug",
+  "area" : "observability",
+  "url" : "https://github.com/keycloak/keycloak/issues/54364"
+}, {
+  "number" : 54368,
+  "repository" : "keycloak",
+  "title" : "[Security] Federated identity cache-key collision can select another user",
+  "kind" : "weakness",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54368"
+}, {
+  "number" : 54380,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-117627] JWT Authorization Grant bypasses identity provider login restrictions",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54380"
+}, {
+  "number" : 54381,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-117859] Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54381"
+}, {
+  "number" : 54382,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-117688] [Security] Incomplete fix: DCR RAT-controlled Vault reference exposes plaintext secrets",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54382"
+}, {
+  "number" : 54398,
+  "repository" : "keycloak",
+  "title" : "FIPS tests failing: Could not transfer artifact / Could not generate keypair for algorithm: X25519MLKEM768",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54398"
+}, {
+  "number" : 54404,
+  "repository" : "keycloak",
+  "title" : "Manual migration export on an empty database fails: IDX_USER_SESSION_EXPIRATION_CREATED is re-created without the old index being dropped (26.8.0)",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54404"
+}, {
+  "number" : 54414,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-118030] HOTP Race Condition — Single OTP Code Reused for Multiple Concurrent Logins",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/54414"
+}, {
+  "number" : 54423,
+  "repository" : "keycloak",
+  "title" : "Flaky Windows CI build: download of Kiota binary fails and is not cached",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54423"
+}, {
+  "number" : 54425,
+  "repository" : "keycloak",
+  "title" : "Flaky Operator CI: Test OLM installation fails pushing to Minikube registry with connection refused",
+  "kind" : "bug",
+  "area" : "operator",
+  "url" : "https://github.com/keycloak/keycloak/issues/54425"
+}, {
+  "number" : 54442,
+  "repository" : "keycloak",
+  "title" : "Account UI and Admin UI E2E jobs start tests before Keycloak is ready",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54442"
+}, {
+  "number" : 54452,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-118947] Authorization Bypass via UMA Registration",
+  "kind" : "cve",
+  "area" : "authorization-services",
+  "url" : "https://github.com/keycloak/keycloak/issues/54452"
+}, {
+  "number" : 54455,
+  "repository" : "keycloak",
+  "title" : "kc.sh build selects extensions from previously persisted features, not the new --features",
+  "kind" : "bug",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/54455"
+}, {
+  "number" : 54460,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-118959] Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1)",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/54460"
+}, {
+  "number" : 54484,
+  "repository" : "keycloak",
+  "title" : "Refresh-Token Validation Ignores Logout State",
+  "kind" : "weakness",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54484"
+}, {
+  "number" : 54485,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-119605] Forged authorization code lets any client detach another client's client session (token endpoint)",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54485"
+}, {
+  "number" : 54489,
+  "repository" : "keycloak",
+  "title" : "NullPointerException in CachedRole composites loader when a cached role was removed",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54489"
+}, {
+  "number" : 54510,
+  "repository" : "keycloak",
+  "title" : "Custom Hibernate dialects discard DialectResolutionInfo, disabling supported database capabilities",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54510"
+}, {
+  "number" : 54538,
+  "repository" : "keycloak",
+  "title" : "Cached UserAdapter.getGroupsStream() returns a partial group list when a cached group no longer exists",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54538"
+}, {
+  "number" : 54539,
+  "repository" : "keycloak",
+  "title" : "Support KEYCLOAK_JDBC_PING2 in custom JGroups stacks by injecting the connection factory",
+  "kind" : "enhancement",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54539"
+}, {
+  "number" : 54565,
+  "repository" : "keycloak",
+  "title" : "SCIM: PATCH on a group does not update meta.lastModified",
+  "kind" : "bug",
+  "area" : "scim",
+  "url" : "https://github.com/keycloak/keycloak/issues/54565"
+}, {
+  "number" : 54589,
+  "repository" : "keycloak",
+  "title" : "External links check fails due to Weblate",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54589"
+}, {
+  "number" : 54600,
+  "repository" : "keycloak",
+  "title" : "Realm updates not propagated to all nodes of a 2-node cluster (realm cache invalidation not applied on one node), persists for minutes, fixed only by restart",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54600"
+}, {
+  "number" : 54605,
+  "repository" : "keycloak",
+  "title" : "PAR remains advertised in the OIDC Discovery even when disabled",
+  "kind" : "bug",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54605"
+}, {
+  "number" : 54625,
+  "repository" : "keycloak",
+  "title" : "Upgrade Node.js used for the JS build to the latest 24.x release",
+  "kind" : "enhancement",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54625"
+}, {
+  "number" : 54716,
+  "repository" : "keycloak",
+  "title" : "Should save several allowed Kerberos realms test is flaky",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/54716"
+}, {
+  "number" : 54740,
+  "repository" : "keycloak",
+  "title" : "Make OIDCIdentityProvider.BROKER_NONCE_PARAM public",
+  "kind" : "enhancement",
+  "area" : "identity-brokering",
+  "url" : "https://github.com/keycloak/keycloak/issues/54740"
+}, {
+  "number" : 54752,
+  "repository" : "keycloak",
+  "title" : "Document that non-browser authentication grants do not manage ACR or LoA",
+  "kind" : "weakness",
+  "area" : "saml",
+  "url" : "https://github.com/keycloak/keycloak/issues/54752"
+}, {
+  "number" : 54757,
+  "repository" : "keycloak",
+  "title" : "Document the provider factory lifecycle and dependsOn() in the Server Developer Guide",
+  "kind" : "enhancement",
+  "area" : "core",
+  "url" : "https://github.com/keycloak/keycloak/issues/54757"
+}, {
+  "number" : 54764,
+  "repository" : "keycloak",
+  "title" : "External links check fails on release/26.8, 26.6 and 26.4 because link-ignore fixes were not backported",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/54764"
+}, {
+  "number" : 54775,
+  "repository" : "keycloak",
+  "title" : "Trust Email is not applied when the IdP sends an email with uppercase letters and Review Profile is shown",
+  "kind" : "bug",
+  "area" : "identity-brokering",
+  "url" : "https://github.com/keycloak/keycloak/issues/54775"
+}, {
+  "number" : 54829,
+  "repository" : "keycloak",
+  "title" : "Log multi-line output of the managed Keycloak server in the test framework as a single record",
+  "kind" : "enhancement",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/54829"
+}, {
+  "number" : 54831,
+  "repository" : "keycloak",
+  "title" : "Test realms define an unreachable adminUrl that causes connection refused warnings on logout",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/54831"
+}, {
+  "number" : 54836,
+  "repository" : "keycloak",
+  "title" : "DatabaseIndexChecker logs a warning for every index when db-schema case differs from the actual schema",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54836"
+}, {
+  "number" : 54857,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-119210 org.mariadb.jdbc:mariadb-java-client",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54857"
+}, {
+  "number" : 54858,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-119276 org.mariadb.jdbc:mariadb-java-client",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54858"
+}, {
+  "number" : 54859,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-119281 org.mariadb.jdbc:mariadb-java-client",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54859"
+}, {
+  "number" : 54860,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-119280 org.mariadb.jdbc:mariadb-java-client",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54860"
+}, {
+  "number" : 54871,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-110261 org.ow2.asm:asm",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54871"
+}, {
+  "number" : 54872,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-110260 org.ow2.asm:asm",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54872"
+}, {
+  "number" : 54873,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-110257 org.ow2.asm:asm",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54873"
+}, {
+  "number" : 54874,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-110263 org.ow2.asm:asm",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54874"
+}, {
+  "number" : 54875,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-110258 org.ow2.asm:asm",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54875"
+}, {
+  "number" : 54876,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-107314 org.postgresql:postgresql",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54876"
+}, {
+  "number" : 54877,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-107315 org.postgresql:postgresql",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54877"
+}, {
+  "number" : 54879,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-119277 org.mariadb.jdbc:mariadb-java-client",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54879"
+}, {
+  "number" : 54880,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-110879 com.fasterxml.jackson.core:jackson-databind",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54880"
+}, {
+  "number" : 54881,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-118489 io.vertx:vertx-web-client",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54881"
+}, {
+  "number" : 54886,
+  "repository" : "keycloak",
+  "title" : "Session expiration task issues ~37x more SELECTs per realm since 26.8.0 (64 session buckets), causing constant DB load with many realms",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/54886"
+}, {
+  "number" : 54916,
+  "repository" : "keycloak",
+  "title" : "Organization isolation bypass - nested organization groups can be re-parented under realm groups by a manage-users admin",
+  "kind" : "weakness",
+  "area" : "organizations",
+  "url" : "https://github.com/keycloak/keycloak/issues/54916"
+}, {
+  "number" : 54917,
+  "repository" : "keycloak",
+  "title" : "jboss-logging event listener: unescaped backslash lets an unauthenticated user forge fields in event log lines",
+  "kind" : "weakness",
+  "area" : "events",
+  "url" : "https://github.com/keycloak/keycloak/issues/54917"
+}, {
+  "number" : 54998,
+  "repository" : "keycloak",
+  "title" : "Should save several allowed Kerberos realms test times out",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/54998"
+}, {
+  "number" : 55015,
+  "repository" : "keycloak",
+  "title" : "Skip authentication session expiration for realms without authentication sessions",
+  "kind" : "enhancement",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/55015"
+}, {
+  "number" : 55028,
+  "repository" : "keycloak",
+  "title" : "Deferred password re-hash overwrites a credential that changed after it was validated",
+  "kind" : "bug",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55028"
+}, {
+  "number" : 55058,
+  "repository" : "keycloak",
+  "title" : "SCIM custom attribute lookup fails with NPE when a user profile attribute has no annotations",
+  "kind" : "bug",
+  "area" : "scim",
+  "url" : "https://github.com/keycloak/keycloak/issues/55058"
+}, {
+  "number" : 55079,
+  "repository" : "keycloak",
+  "title" : "Backport the developer.linkedin.com exclusion of the external links check to 26.6 and 26.8",
+  "kind" : "task",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/55079"
+}, {
+  "number" : 55084,
+  "repository" : "keycloak",
+  "title" : "Flaky test: Admin UI E2E advanced.spec.ts 'Clustering' fails with 'Table row item not found'",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/55084"
+}, {
+  "number" : 55086,
+  "repository" : "keycloak",
+  "title" : "Upgrade to Quarkus 3.40.1.2",
+  "kind" : "task",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/55086"
+}, {
+  "number" : 55172,
+  "repository" : "keycloak",
+  "title" : "Flaky test: VerifyProfileTest#testCustomValidationLastName fails in Forms IT (firefox)",
+  "kind" : "bug",
+  "area" : "login/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/55172"
+}, {
+  "number" : 55215,
+  "repository" : "keycloak",
+  "title" : "Expose Jackson 3 JSON mapper",
+  "kind" : "task",
+  "area" : "admin/client-java",
+  "url" : "https://github.com/keycloak/keycloak/issues/55215"
+}, {
+  "number" : 55238,
+  "repository" : "keycloak",
+  "title" : "ClockSkewTimestampSample is missing from the ProtoStream schema",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/55238"
+}, {
+  "number" : 55241,
+  "repository" : "keycloak",
+  "title" : "Flaky test: OrganizationInvitationTokenTest reads browser and server state before the request completes",
+  "kind" : "bug",
+  "area" : "organizations",
+  "url" : "https://github.com/keycloak/keycloak/issues/55241"
+}, {
+  "number" : 55267,
+  "repository" : "keycloak",
+  "title" : "Keycloak sends UTF-8 email when the SMTP server does not advertise SMTPUTF8",
+  "kind" : "bug",
+  "area" : "core",
+  "url" : "https://github.com/keycloak/keycloak/issues/55267"
+}, {
+  "number" : 55514,
+  "repository" : "keycloak",
+  "title" : "Admin and account consoles fail in product builds: theme-resources.ftl not found",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/55514"
+}, {
+  "number" : 55759,
+  "repository" : "keycloak",
+  "title" : "Upgrade to Quarkus 3.40.2",
+  "kind" : "task",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/55759"
+}, {
+  "number" : 55773,
+  "repository" : "keycloak",
+  "title" : "StoreModelTests shutdown race in jpa-federation-backward+infinispan",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/55773"
+}, {
+  "number" : 56242,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-135100]  Client registration lets manage-clients disable fine-grained admin permissions",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56242"
+}, {
+  "number" : 56243,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133222]  Link-only identity provider bypass via legacy external-to-internal token exchange",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56243"
+}, {
+  "number" : 56244,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-127227]  Account takeover in 26.8.2: post-broker login flag is not bound to the user who completed it",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56244"
+}, {
+  "number" : 56245,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133434]  Client registration accepts bearer tokens after realm revocation, user disable, and client disable",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56245"
+}, {
+  "number" : 56246,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133431]  Privilege escalation: \"impersonation\" role can impersonate administrators of other realms",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56246"
+}, {
+  "number" : 56247,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133227]  Unicode email domain canonicalization mismatch delivers password reset and required action emails to a different registrable domain",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56247"
+}, {
+  "number" : 56248,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-114461]  Authentication Bypass to 0-click Account Takeover in Keycloak WebAuthn Passwordless Authenticator",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56248"
+}, {
+  "number" : 56249,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-112206]  Unauthenticated heap exhaustion through pushed authorization requests (raw form map retained)",
+  "kind" : "cve",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/56249"
+} ]

@@ -1,0 +1,21 @@
+<div class="sect2">
+<h3 id="_security_and_standards">Security and Standards</h3>
+<div class="sect3">
+<h4 id="_par_discovery_respects_the_feature_flag">PAR discovery respects the feature flag</h4>
+<div class="paragraph">
+<p>When the <code>par</code> feature is disabled, OpenID Connect discovery no longer advertises the pushed authorization request endpoint, including its mTLS alias, or <code>require_pushed_authorization_requests</code>.
+Discovery metadata is unchanged when PAR is enabled.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_saml_onetimeuse_condition_enforced_for_identity_brokering">SAML OneTimeUse condition enforced for identity brokering</h4>
+<div class="paragraph">
+<p>When an external SAML identity provider issues an assertion with a <code>OneTimeUse</code> condition, Keycloak now rejects any later attempt to present the same assertion, as required by the SAML 2.0 specification.
+This protects brokered logins against assertion replay, in particular in IdP-initiated flows where no <code>InResponseTo</code> binding is available.
+How long a consumed assertion is remembered is bounded by the new <strong>OneTimeUse maximum age</strong> setting of the SAML identity provider, which defaults to 1 hour.</p>
+</div>
+<div class="paragraph">
+<p>For detailed upgrade instructions, <a href="https://www.keycloak.org/docs/latest/upgrading/index.html">review the upgrading guide</a>.</p>
+</div>
+</div>
+</div>
