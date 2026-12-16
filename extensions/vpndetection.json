@@ -1,0 +1,5 @@
+{
+    "name": "VPNDetection Authenticator",
+    "description": "An authenticator that checks the address each login and sign-up comes from for VPNs, Tor and proxies, then lets the user through, requires OTP, or denies them.",
+    "website": "https://github.com/vpndetection-io/keycloak-plugin"
+}
