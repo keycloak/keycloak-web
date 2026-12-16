@@ -1,0 +1,5 @@
+{
+  "name": "CaptchaLa",
+  "description": "Adds CaptchaLa CAPTCHA protection to the Keycloak login, registration and reset-password forms, with server-side verification of every challenge.",
+  "website": "https://github.com/Captcha-La/captchala-keycloak"
+}
