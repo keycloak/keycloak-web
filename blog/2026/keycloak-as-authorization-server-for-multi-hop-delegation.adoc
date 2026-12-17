@@ -281,7 +281,7 @@ Its `client_id` is a URL, `http://localhost:10002/client-metadata.json`, and the
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "private_key_jwt",
-  "scope": "openid profile a2a-delegate a2a-task",
+  "scope": "openid profile a2a-delegate a2a-task delegation:client",
   "jwks": { "keys": [ { "kty": "RSA", "use": "sig", "alg": "RS256", "...": "..." } ] }
 }
 ----
@@ -493,7 +493,7 @@ The JWT Authorization Grant needs no feature flag in Keycloak 26.8.
 | Object | Configuration
 
 | Client policy for CIMD
-| Condition `client-id-uri` (scheme and trusted hosts of the client_id URLs) and executor `client-id-metadata-document` (trusted domains, required properties such as `client_name` and `redirect_uris`, confidential clients only).
+| Condition `client-id-uri` (scheme and trusted hosts of the client_id URLs) and executor `client-id-metadata-document` (trusted domains, required properties such as `client_name` and `redirect_uris`, confidential clients only, empty resource indicator allow list).
 
 | Client `server-agent`
 | Confidential.
@@ -504,6 +504,7 @@ With delegation: service account enabled.
 | Audience clients
 | `http://localhost:10003/mcp` (MCP Server A), `analyst-agent` and `http://localhost:18081/realms/reports` (Keycloak B's issuer).
 They have no flows; they exist so that they can be token audiences.
+MCP Server A's client has the attribute `resource_url=http://localhost:10003/mcp`, so that it can be requested as an RFC 8707 resource.
 
 | Client scopes with an audience mapper
 | `a2a-delegate` → `server-agent`, `mcp-tools` → `http://localhost:10003/mcp`, `a2a-delegate-analyst` → `analyst-agent`, `access-domain-b` → Keycloak B's issuer.
@@ -513,7 +514,9 @@ They have no flows; they exist so that they can be token audiences.
 A *Parameterized Scope Parameter* mapper writes the value to the claim `a2a_task`.
 
 | Delegation (optional)
-| An FGAP v2 permission with scope `delegate` on users, whose policy names `server-agent` as the allowed actor.
+| Fine-grained admin permissions enabled for the realm (`adminPermissionsEnabled`).
+An FGAP v2 permission with scope `delegate` on users, whose policy names `server-agent` as the allowed actor.
+The built-in parameterized client scope `delegation:client` (type `client-delegation`) writes the `may_act` claim.
 |===
 
 === Keycloak B (realm `reports`)
@@ -525,6 +528,7 @@ A *Parameterized Scope Parameter* mapper writes the value to the claim `a2a_task
 | Identity Provider `a2a`
 | OpenID Connect provider pointing to Keycloak A (`issuer` and JWKS URL).
 **JWT Authorization Grant** enabled, assertion reuse disallowed, maximum assertion expiration 300 seconds.
+Not link-only, because Keycloak rejects a JWT authorization grant from a link-only provider; *Hide on login page* keeps it off the login screen.
 
 | Client `server-agent`
 | Confidential.
@@ -555,7 +559,8 @@ Keycloak 26.8 behaves as follows in this setup:
   With delegation enabled, Keycloak rejects a token exchange of such a token without an `actor_token` (`invalid_request`).
 * **Do not send `resource` in hop 1.**
   The hop-1 token must keep `server-agent` as its audience so that the Server Agent can exchange it.
-  With `resource-indicators` enabled and no resource registered for the Server Agent, Keycloak rejects the request with `invalid_target`.
+  With `resource-indicators` enabled, the CIMD client policy accepts only a `resource` from its allow list, which is empty in this setup.
+  Keycloak refuses the request and shows an error page (the `invalid_target` error); the client gets no code.
 
 == Conclusion
 
