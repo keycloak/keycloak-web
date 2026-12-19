@@ -1,0 +1,5 @@
+{
+    "name": "Paymos Crypto Webhooks",
+    "description": "Zero-dependency Keycloak 26 Realm Resource SPI for constant-time Paymos webhook verification, replay protection, and invoice role binding.",
+    "website": "https://paymos.io/docs/webhooks"
+}
