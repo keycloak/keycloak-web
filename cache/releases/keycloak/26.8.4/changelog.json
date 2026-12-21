@@ -1,0 +1,519 @@
+[ {
+  "number" : 14594,
+  "repository" : "keycloak",
+  "title" : "OTP QR Code should be much larger",
+  "kind" : "enhancement",
+  "area" : "login/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/14594"
+}, {
+  "number" : 50830,
+  "repository" : "keycloak",
+  "title" : "Cant select specific organizations in FGAP permission",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/50830"
+}, {
+  "number" : 50984,
+  "repository" : "keycloak",
+  "title" : "LDAP group mapper deletes same-named mapped membership when leaving an out-of-path group",
+  "kind" : "weakness",
+  "area" : "ldap",
+  "url" : "https://github.com/keycloak/keycloak/issues/50984"
+}, {
+  "number" : 51236,
+  "repository" : "keycloak",
+  "title" : "CIMD: authorization request rejected when Client ID Metadata Document contains unknown properties",
+  "kind" : "bug",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/51236"
+}, {
+  "number" : 52291,
+  "repository" : "keycloak",
+  "title" : "Format the download timestamp of recovery codes in users locale",
+  "kind" : "bug",
+  "area" : "login/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/52291"
+}, {
+  "number" : 52295,
+  "repository" : "keycloak",
+  "title" : "SCIM filter string values: \\uXXXX escape sequences are not decoded",
+  "kind" : "bug",
+  "area" : "scim",
+  "url" : "https://github.com/keycloak/keycloak/issues/52295"
+}, {
+  "number" : 52482,
+  "repository" : "keycloak",
+  "title" : "Missing :providerId param in Identity Provider Links page when linked IdP is not included in first paginated /identity-provider/instances response",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/52482"
+}, {
+  "number" : 52723,
+  "repository" : "keycloak",
+  "title" : "Button styling and action spacing inconsistencies in keycloak.v2",
+  "kind" : "bug",
+  "area" : "login/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/52723"
+}, {
+  "number" : 53562,
+  "repository" : "keycloak",
+  "title" : "Broken x509 cross-reference when in downstream",
+  "kind" : "bug",
+  "area" : "docs",
+  "url" : "https://github.com/keycloak/keycloak/issues/53562"
+}, {
+  "number" : 53863,
+  "repository" : "keycloak",
+  "title" : "Add plugin to detector for Logging format-string mismatches",
+  "kind" : "enhancement",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/53863"
+}, {
+  "number" : 54002,
+  "repository" : "keycloak",
+  "title" : "Delegated client administrators can't see the list of client scopes assigned to their client",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/54002"
+}, {
+  "number" : 54054,
+  "repository" : "keycloak",
+  "title" : "LDAP group mapper fails with ModelDuplicateException when user holds a query-* admin role: FGAP partial-evaluation filter (ID = 'none') applied to getGroupByName during ordinary login",
+  "kind" : "bug",
+  "area" : "ldap",
+  "url" : "https://github.com/keycloak/keycloak/issues/54054"
+}, {
+  "number" : 54090,
+  "repository" : "keycloak",
+  "title" : "Parameterized organization scopes ignored when parameterized-scopes is enabled",
+  "kind" : "bug",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54090"
+}, {
+  "number" : 54179,
+  "repository" : "keycloak",
+  "title" : "Optimize FGAP groups-query critical path in GroupPolicyProvider (avoid wasted getGroupByName and recomputed subject group paths)",
+  "kind" : "enhancement",
+  "area" : "admin/fine-grained-permissions",
+  "url" : "https://github.com/keycloak/keycloak/issues/54179"
+}, {
+  "number" : 54347,
+  "repository" : "keycloak",
+  "title" : "Cache-Only Revoked-Token Validation might fail if cache entries were lost",
+  "kind" : "weakness",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54347"
+}, {
+  "number" : 54413,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-118425] Redirect URI Domain Allowlist Bypass",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54413"
+}, {
+  "number" : 54440,
+  "repository" : "keycloak",
+  "title" : "Upgrade to 26.8 fails when identity providers share an excluded domain",
+  "kind" : "bug",
+  "area" : "organizations",
+  "url" : "https://github.com/keycloak/keycloak/issues/54440"
+}, {
+  "number" : 54496,
+  "repository" : "keycloak",
+  "title" : "Raise generated cache-transport RSA keys to 3072 bits",
+  "kind" : "enhancement",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/54496"
+}, {
+  "number" : 54529,
+  "repository" : "keycloak",
+  "title" : "Allow changing local attributes when LDAP edit mode is READ_ONLY",
+  "kind" : "enhancement",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/54529"
+}, {
+  "number" : 54744,
+  "repository" : "keycloak",
+  "title" : "Periodic user storage sync tasks are not cancelled when the realm is deleted",
+  "kind" : "bug",
+  "area" : "ldap",
+  "url" : "https://github.com/keycloak/keycloak/issues/54744"
+}, {
+  "number" : 54861,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-28367 io.undertow:undertow-core",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54861"
+}, {
+  "number" : 54862,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-28368 io.undertow:undertow-core",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54862"
+}, {
+  "number" : 54863,
+  "repository" : "keycloak",
+  "title" : "CVE-2026-28369 io.undertow:undertow-core",
+  "kind" : "cve",
+  "area" : "dependencies",
+  "url" : "https://github.com/keycloak/keycloak/issues/54863"
+}, {
+  "number" : 54933,
+  "repository" : "keycloak",
+  "title" : "Request object signature algorithm \"None\" rejects an encrypted-only JWE",
+  "kind" : "bug",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54933"
+}, {
+  "number" : 54979,
+  "repository" : "keycloak",
+  "title" : "Follow-Up of [CVE-2026-117688] [Security] Vault expressions are not scoped per component, so delegated admins can use other components' secrets",
+  "kind" : "bug",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/54979"
+}, {
+  "number" : 55064,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-125652] Client-level mandatory PKCE is not applied to authorization codes from the login-actions entry point",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55064"
+}, {
+  "number" : 55067,
+  "repository" : "keycloak",
+  "title" : "Expired SAML metadata keys remain trusted after validity ends",
+  "kind" : "weakness",
+  "area" : "saml",
+  "url" : "https://github.com/keycloak/keycloak/issues/55067"
+}, {
+  "number" : 55093,
+  "repository" : "keycloak",
+  "title" : "Long IDP names do not wrap in Keycloak login buttons",
+  "kind" : "bug",
+  "area" : "login/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/55093"
+}, {
+  "number" : 55149,
+  "repository" : "keycloak",
+  "title" : "26.8.2 regression: required actions fail with \"already authenticated as different user\" after confirming UPDATE_EMAIL in the same browser",
+  "kind" : "bug",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55149"
+}, {
+  "number" : 55160,
+  "repository" : "keycloak",
+  "title" : "Realm import fails when FGAP permissions reference a specific organization",
+  "kind" : "bug",
+  "area" : "import-export",
+  "url" : "https://github.com/keycloak/keycloak/issues/55160"
+}, {
+  "number" : 55236,
+  "repository" : "keycloak",
+  "title" : "Two-node cluster: killing the JDBC_PING2 coordinator makes the survivor report split-brain and stay unready for ~40–70 s",
+  "kind" : "enhancement",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/55236"
+}, {
+  "number" : 55244,
+  "repository" : "keycloak",
+  "title" : "Password reset email path lacks cooldown allowing anonymous inbox flooding",
+  "kind" : "weakness",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55244"
+}, {
+  "number" : 55275,
+  "repository" : "keycloak",
+  "title" : "Manual migration script generation fails for 26.8.0 org custom changes when upgrading from before 26.0.0",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/55275"
+}, {
+  "number" : 55297,
+  "repository" : "keycloak",
+  "title" : "High CPU usage after system clock rollback - threads spinning in Hibernate SimpleTimestamper.next() (Keycloak 26.8.2)",
+  "kind" : "bug",
+  "area" : "dist/quarkus",
+  "url" : "https://github.com/keycloak/keycloak/issues/55297"
+}, {
+  "number" : 55307,
+  "repository" : "keycloak",
+  "title" : "SCIM PATCH remove on members with a value list answers 200 and removes nobody",
+  "kind" : "bug",
+  "area" : "scim",
+  "url" : "https://github.com/keycloak/keycloak/issues/55307"
+}, {
+  "number" : 55322,
+  "repository" : "keycloak",
+  "title" : "LDAP failover regression since 26.6.0",
+  "kind" : "bug",
+  "area" : "ldap",
+  "url" : "https://github.com/keycloak/keycloak/issues/55322"
+}, {
+  "number" : 55346,
+  "repository" : "keycloak",
+  "title" : "Flaky test: org.keycloak.testsuite.cluster.RealmInvalidationClusterTest#crudWithFailover",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/55346"
+}, {
+  "number" : 55375,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133221] Pending required actions (e.g. CONFIGURE_TOTP) bypassed by a POST to login-actions/consent without session_code",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55375"
+}, {
+  "number" : 55376,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133220] Consent completion can issue tokens after user is disabled",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55376"
+}, {
+  "number" : 55382,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133228] A client's minimum ACR is not applied when the login starts at the credential reset endpoint (Keycloak 26.8.2)",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55382"
+}, {
+  "number" : 55383,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133224] Pre-revocation ID tokens can mint fresh UMA RPTs after realm not-before",
+  "kind" : "cve",
+  "area" : "authorization-services",
+  "url" : "https://github.com/keycloak/keycloak/issues/55383"
+}, {
+  "number" : 55384,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133225] UMA issues fresh RPTs for disabled resource-server clients",
+  "kind" : "cve",
+  "area" : "authorization-services",
+  "url" : "https://github.com/keycloak/keycloak/issues/55384"
+}, {
+  "number" : 55412,
+  "repository" : "keycloak",
+  "title" : "Organization invite registration link fails when targeting a client with multiple redirect URIs",
+  "kind" : "bug",
+  "area" : "organizations",
+  "url" : "https://github.com/keycloak/keycloak/issues/55412"
+}, {
+  "number" : 55466,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133537] Keycloak 26.8.2 UMA URI suffix matching authorization bypass",
+  "kind" : "cve",
+  "area" : "authorization-services",
+  "url" : "https://github.com/keycloak/keycloak/issues/55466"
+}, {
+  "number" : 55476,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-133536] Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects",
+  "kind" : "cve",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/55476"
+}, {
+  "number" : 55477,
+  "repository" : "keycloak",
+  "title" : "Concurrent realm partial export fails with ConcurrentModificationException in StripSecretsUtils",
+  "kind" : "bug",
+  "area" : "import-export",
+  "url" : "https://github.com/keycloak/keycloak/issues/55477"
+}, {
+  "number" : 55484,
+  "repository" : "keycloak",
+  "title" : "Make it more clear in the documentation that `Allowed restricted client attributes for client administrators` is not recommended",
+  "kind" : "task",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/55484"
+}, {
+  "number" : 55500,
+  "repository" : "keycloak",
+  "title" : "PEM server identity suppresses custom HTTPS truststore type in 26.8.2",
+  "kind" : "bug",
+  "area" : "core",
+  "url" : "https://github.com/keycloak/keycloak/issues/55500"
+}, {
+  "number" : 55530,
+  "repository" : "keycloak",
+  "title" : "UPDATE_EMAIL confirmation can be triggered without session_code",
+  "kind" : "weakness",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55530"
+}, {
+  "number" : 55533,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-136703] Admin API v2 client PUT reveals client-ID existence to unauthorized callers",
+  "kind" : "cve",
+  "area" : "admin/api-v2",
+  "url" : "https://github.com/keycloak/keycloak/issues/55533"
+}, {
+  "number" : 55547,
+  "repository" : "keycloak",
+  "title" : "Basic Operator example enables forwarded headers with OpenShift TLS passthrough",
+  "kind" : "weakness",
+  "area" : "operator",
+  "url" : "https://github.com/keycloak/keycloak/issues/55547"
+}, {
+  "number" : 55572,
+  "repository" : "keycloak",
+  "title" : "Server info reports loginFailures cache as FAILED when login-failures:v2 is enabled",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/55572"
+}, {
+  "number" : 55585,
+  "repository" : "keycloak",
+  "title" : "Offline session expiration queries cannot range-scan IDX_USER_SESSION_EXPIRATION_* (REMEMBER_ME leading column), causing full scans of OFFLINE_USER_SESSION",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/55585"
+}, {
+  "number" : 55605,
+  "repository" : "keycloak",
+  "title" : "Multi-cluster v2: each cross-cluster event leaves an orphaned PostgreSQL large object (CLUSTER_EVENT.EVENT_DATA is oid)",
+  "kind" : "bug",
+  "area" : "storage",
+  "url" : "https://github.com/keycloak/keycloak/issues/55605"
+}, {
+  "number" : 55608,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-137602] Parameterized Scope User Property mapper skips the user-access check on non-username scope types, letting an authenticated user read other users' attributes",
+  "kind" : "cve",
+  "area" : "ssf",
+  "url" : "https://github.com/keycloak/keycloak/issues/55608"
+}, {
+  "number" : 55686,
+  "repository" : "keycloak",
+  "title" : "Intermittent download failures with curl in the operator OLM installation CI job",
+  "kind" : "bug",
+  "area" : "ci",
+  "url" : "https://github.com/keycloak/keycloak/issues/55686"
+}, {
+  "number" : 55691,
+  "repository" : "keycloak",
+  "title" : "Use GitHub OIDC instead of long-lived AWS access keys for AuroraDB CI tests",
+  "kind" : "task",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/55691"
+}, {
+  "number" : 55698,
+  "repository" : "keycloak",
+  "title" : "Admin API v2 client mutations bypass admin event auditing by default",
+  "kind" : "bug",
+  "area" : "admin/api-v2",
+  "url" : "https://github.com/keycloak/keycloak/issues/55698"
+}, {
+  "number" : 55723,
+  "repository" : "keycloak",
+  "title" : "PKCE enforcement bypass at the device-flow token endpoint for codes generated before the PKCE was enabled in the client",
+  "kind" : "weakness",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55723"
+}, {
+  "number" : 55738,
+  "repository" : "keycloak",
+  "title" : "Improved documentation for Galera",
+  "kind" : "enhancement",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/55738"
+}, {
+  "number" : 55781,
+  "repository" : "keycloak",
+  "title" : "Flaky test: RefreshTokenTest.offlineRefreshAfterLogout",
+  "kind" : "bug",
+  "area" : "oidc",
+  "url" : "https://github.com/keycloak/keycloak/issues/55781"
+}, {
+  "number" : 55787,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-143801] Admin REST users/count ignores per-user view filtering: an administrator with only query-users can extract e-mails, names and attribute values of users they cannot view",
+  "kind" : "cve",
+  "area" : "admin/fine-grained-permissions",
+  "url" : "https://github.com/keycloak/keycloak/issues/55787"
+}, {
+  "number" : 55801,
+  "repository" : "keycloak",
+  "title" : "Remove mentions of Node.js connect adapter in documentation",
+  "kind" : "task",
+  "area" : null,
+  "url" : "https://github.com/keycloak/keycloak/issues/55801"
+}, {
+  "number" : 55839,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-135768] Policy-selected OTP flow accepts password-only SSO",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/55839"
+}, {
+  "number" : 55853,
+  "repository" : "keycloak",
+  "title" : "Flaky test: \"should disable preview if json very long\" in Admin UI E2E",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/55853"
+}, {
+  "number" : 55910,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-144906] UMA ID token claims mint fresh RPTs for disabled users and expired sessions",
+  "kind" : "cve",
+  "area" : "authorization-services",
+  "url" : "https://github.com/keycloak/keycloak/issues/55910"
+}, {
+  "number" : 56059,
+  "repository" : "keycloak",
+  "title" : "Selecting one realm client profile checks other profiles in the Add client profile dialog",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/56059"
+}, {
+  "number" : 56064,
+  "repository" : "keycloak",
+  "title" : "HTTP server metrics: requests rejected for an invalid path character (`invalidCharacter`) are recorded with the raw request path as `uri` tag (unbounded cardinality)",
+  "kind" : "bug",
+  "area" : "observability",
+  "url" : "https://github.com/keycloak/keycloak/issues/56064"
+}, {
+  "number" : 56149,
+  "repository" : "keycloak",
+  "title" : "Admin Console table search crashes on rows with null values in 26.8",
+  "kind" : "bug",
+  "area" : "admin/ui",
+  "url" : "https://github.com/keycloak/keycloak/issues/56149"
+}, {
+  "number" : 56185,
+  "repository" : "keycloak",
+  "title" : "User invalidation is lost between cluster view merge and work-cache topology merge",
+  "kind" : "weakness",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/56185"
+}, {
+  "number" : 56198,
+  "repository" : "keycloak",
+  "title" : "[CVE-2026-148842] Client policy flow replacement can inherit an earlier LoA",
+  "kind" : "cve",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/56198"
+}, {
+  "number" : 56199,
+  "repository" : "keycloak",
+  "title" : "Public keys cached with an absolute expiration time as lifespan",
+  "kind" : "bug",
+  "area" : "infinispan",
+  "url" : "https://github.com/keycloak/keycloak/issues/56199"
+}, {
+  "number" : 56296,
+  "repository" : "keycloak",
+  "title" : "X509BrowserLoginTest fails on 26.8: USER_DISABLED login error event lacks code_id",
+  "kind" : "bug",
+  "area" : "testsuite",
+  "url" : "https://github.com/keycloak/keycloak/issues/56296"
+}, {
+  "number" : 56328,
+  "repository" : "keycloak",
+  "title" : "Returning from password reset breaks post-broker login flows",
+  "kind" : "bug",
+  "area" : "authentication",
+  "url" : "https://github.com/keycloak/keycloak/issues/56328"
+} ]
