@@ -1,4 +1,4 @@
-:title: Keycloak as the Authorization Server for Multi-hop Delegation Chains in Agentic AI
+:title: Multi-hop Delegation for AI Agents with Keycloak
 :date: 2026-12-22
 :publish: true
 :preview: keycloak-multi-hop-delegation.png
@@ -174,7 +174,7 @@ end user → Client Agent →(A2A)→ Server Agent / MCP client →(MCP)→ MCP 
 1. The end user, **alice**, gives a task to the **Client Agent**: "summarize my quarterly report".
 2. The Client Agent delegates the task over **A2A** to the **Server Agent**.
 3. The Server Agent, which is also an **MCP client**, calls the tool `get_quarterly_report` on an **MCP server**.
-   The MCP server is either in the same trust domain (MCP Server A) or in another trust domain (MCP Server B).
+The MCP server is either in the same trust domain (MCP Server A) or in another trust domain (MCP Server B).
 4. Optionally, the Server Agent delegates part of the work, analyzing the report, over A2A to a third agent, the **Analyst Agent**.
 
 ++++
@@ -358,10 +358,10 @@ With standard token exchange, the MCP token only shows the acting client in `azp
 With the preview feature **token exchange delegation**, the chain is explicit in the tokens:
 
 * The Client Agent also requests the parameterized scope `delegation:client:server-agent`.
-  Alice explicitly consents to "allow server-agent to act on your behalf", and the hop-1 token carries `may_act` with the `client_id` `server-agent` and the `sub` of its service account.
+Alice explicitly consents to "allow server-agent to act on your behalf", and the hop-1 token carries `may_act` with the `client_id` `server-agent` and the `sub` of its service account.
 * An administrator grants `server-agent` the `delegate` permission with fine-grained admin permissions (FGAP v2).
 * The Server Agent sends its own service account token as `actor_token`, and the resulting MCP token carries the RFC 8693 `act` claim with the same `client_id` and `sub`.
-  The MCP server can now require that the call was delegated to a specific actor.
+The MCP server can now require that the call was delegated to a specific actor.
 
 == Hop 2 across trust domains: Identity Chaining
 
@@ -373,11 +373,11 @@ A token from Keycloak A is useless there.
 *OAuth Identity and Authorization Chaining Across Domains* solves this by combining two grants:
 
 1. **Discovery** (step 15).
-   The protected resource metadata of MCP Server B names Keycloak B.
-   Because this is not the Server Agent's home authorization server, and Keycloak B is on its allow-list, it starts identity chaining.
+The protected resource metadata of MCP Server B names Keycloak B.
+Because this is not the Server Agent's home authorization server, and Keycloak B is on its allow-list, it starts identity chaining.
 2. **Token exchange at Keycloak A** (steps 16–17).
-   The same request as above, but with `audience=http://localhost:18081/realms/reports` (Keycloak B's issuer) and `scope=access-domain-b`.
-   Keycloak A returns a short-lived JWT whose only audience is Keycloak B: the **JWT authorization grant**.
+The same request as above, but with `audience=http://localhost:18081/realms/reports` (Keycloak B's issuer) and `scope=access-domain-b`.
+Keycloak A returns a short-lived JWT whose only audience is Keycloak B: the **JWT authorization grant**.
 3. **JWT Authorization Grant at Keycloak B** (steps 18–19), authenticated as Keycloak B's client `server-agent`:
 +
 [source]
@@ -393,8 +393,8 @@ Keycloak B verifies the assertion with the keys of its Identity Provider `a2a`, 
 It checks `iss`, the single `aud`, the expiry and that the `jti` is used only once.
 It then maps alice@A to alice@B through the pre-linked federated identity.
 4. **Resource indicator.**
-   Because `resource-indicators` is enabled on Keycloak B, the issued token's `aud` is exactly `http://localhost:10005/mcp`.
-   A `resource` that is not registered for the client is rejected with `invalid_grant`.
+Because `resource-indicators` is enabled on Keycloak B, the issued token's `aud` is exactly `http://localhost:10005/mcp`.
+A `resource` that is not registered for the client is rejected with `invalid_grant`.
 5. **MCP call** (step 20) with the Keycloak B token, which has `iss` = Keycloak B, `sub` = alice@B and `azp` = `server-agent`.
 
 The user is not involved at all.
@@ -548,19 +548,19 @@ Attribute `resource_url=http://localhost:10005/mcp`, so that it can be requested
 Keycloak 26.8 behaves as follows in this setup:
 
 * **`resource` is ignored in token exchange.**
-  Send `audience` as well; the audience comes from `audience` and the audience mappers.
+Send `audience` as well; the audience comes from `audience` and the audience mappers.
 * **A CIMD client cannot use token-endpoint-only grants.**
-  Keycloak registers a CIMD client on an authorization request.
-  Token exchange, `jwt-bearer` or `client_credentials` requests from an unknown CIMD `client_id` fail with `invalid_client`.
-  A back-end agent such as the Server Agent is therefore a pre-registered client.
+Keycloak registers a CIMD client on an authorization request.
+Token exchange, `jwt-bearer` or `client_credentials` requests from an unknown CIMD `client_id` fail with `invalid_client`.
+A back-end agent such as the Server Agent is therefore a pre-registered client.
 * **`act` does not cross the domain boundary.**
-  Keycloak B builds its token from its own client and scope configuration, so the `act` claim of the JWT authorization grant is not carried over.
+Keycloak B builds its token from its own client and scope configuration, so the `act` claim of the JWT authorization grant is not carried over.
 * **A token with `may_act` needs an `actor_token`.**
-  With delegation enabled, Keycloak rejects a token exchange of such a token without an `actor_token` (`invalid_request`).
+With delegation enabled, Keycloak rejects a token exchange of such a token without an `actor_token` (`invalid_request`).
 * **Do not send `resource` in hop 1.**
-  The hop-1 token must keep `server-agent` as its audience so that the Server Agent can exchange it.
-  With `resource-indicators` enabled, the CIMD client policy accepts only a `resource` from its allow list, which is empty in this setup.
-  Keycloak refuses the request and shows an error page (the `invalid_target` error); the client gets no code.
+The hop-1 token must keep `server-agent` as its audience so that the Server Agent can exchange it.
+With `resource-indicators` enabled, the CIMD client policy accepts only a `resource` from its allow list, which is empty in this setup.
+Keycloak refuses the request and shows an error page (the `invalid_target` error); the client gets no code.
 
 == Conclusion
 
