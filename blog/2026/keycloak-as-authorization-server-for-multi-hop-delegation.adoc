@@ -1,6 +1,7 @@
 :title: Keycloak as the Authorization Server for Multi-hop Delegation Chains in Agentic AI
-:date: 2026-12-05
+:date: 2026-12-22
 :publish: true
+:preview: keycloak-multi-hop-delegation.png
 :author: Takashi Norimatsu
 :summary: When an AI agent asks another agent, which calls a tool in another organization, every step needs its own access token. This post explains why, shows how Keycloak issues a token for each hop, and which of the features are supported today.
 
@@ -161,9 +162,8 @@ On the Keycloak side, it is plain OAuth 2.0 configuration.
 == The example
 
 The rest of this post walks through an example deployment on Keycloak 26.8.
-// TODO: Link a playground here once it is public.
-// The current playground (tnorimat/keycloak-a2a-mcp-xaa-playground) has more modes than this post covers, for example URL elicitation, ID-JAG and ABCA.
-// A slimmed-down version that runs only the chain in this post, with Docker as the only prerequisite, exists as a draft and needs a public home.
+You can run the example yourself with the https://github.com/keycloak/keycloak-playground/tree/main/agent-delegation-playground[agent delegation playground].
+Docker is the only prerequisite.
 
 The example implements this chain:
 
@@ -571,7 +571,7 @@ With Keycloak, you can start today with fully supported features: the authorizat
 When you need more, delegation claims, task scopes, CIMD and resource indicators are available as preview or experimental features.
 Because A2A uses standard OAuth 2.0, the same Keycloak also protects agent-to-agent calls.
 
-// TODO: Invite readers to try the playground once it is public.
+Try it yourself with the https://github.com/keycloak/keycloak-playground/tree/main/agent-delegation-playground[agent delegation playground].
 Tell us about your use cases in the https://github.com/keycloak/keycloak/discussions[Keycloak GitHub discussions].
 Your feedback helps us decide which preview and experimental features to finish first.
 
