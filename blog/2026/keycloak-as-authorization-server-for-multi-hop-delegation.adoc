@@ -572,7 +572,7 @@ When you need more, delegation claims, task scopes, CIMD and resource indicators
 Because A2A uses standard OAuth 2.0, the same Keycloak also protects agent-to-agent calls.
 
 Try it yourself with the https://github.com/keycloak/keycloak-playground/tree/main/agent-delegation-playground[agent delegation playground].
-Tell us about your use cases in the https://github.com/keycloak/keycloak/discussions[Keycloak GitHub discussions].
+Tell us about your use cases in the https://github.com/keycloak/keycloak/discussions/56504[Keycloak GitHub discussions].
 Your feedback helps us decide which preview and experimental features to finish first.
 
 == References
