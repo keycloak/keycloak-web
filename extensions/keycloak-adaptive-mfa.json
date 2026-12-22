@@ -1,0 +1,5 @@
+{
+    "name": "Adaptive MFA (AMFA)",
+    "description": "Scores the risk of each login against the user's own history (device, network, location, impossible travel) so the flow can allow it, ask for a second factor or block it. Self-hosted, no outbound calls.",
+    "website": "https://github.com/DefensePoint/keycloak-adaptive-mfa-engine"
+}
