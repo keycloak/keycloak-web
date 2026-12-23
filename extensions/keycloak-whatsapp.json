@@ -1,0 +1,6 @@
+{
+    "name": "WhatsApp OTP by ArabyBot",
+    "description": "Second login step with a one-time code sent to the user's WhatsApp number. Users add their own number, and it is saved only after a code sent there comes back.",
+    "website": "https://arabybot.com/integrations/keycloak?lang=en",
+    "source": "https://github.com/arabybot/keycloak-whatsapp"
+}
