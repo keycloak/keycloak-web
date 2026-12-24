@@ -1,0 +1,5 @@
+{
+  "name": "Keycloak Email Senders",
+  "description": "Send realm email through the HTTP API of an email service instead of SMTP: Amazon SES, Microsoft 365, Google Workspace, SendGrid, Mailgun, Postmark or Resend. One jar per service, no vendor SDK, and no stored secret with IAM roles or workload identity.",
+  "website": "https://github.com/lorexoff/keycloak-email-senders"
+}
