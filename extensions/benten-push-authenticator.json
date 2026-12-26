@@ -1,0 +1,5 @@
+{
+    "name": "Benten Push Authenticator",
+    "description": "Adds phone push approval through the Benten App to browser and direct grant flows, as a second factor or as an optional passwordless sign-in. Requires a Benten API key.",
+    "website": "https://github.com/bentenauth/benten-keycloak-authenticator"
+}
