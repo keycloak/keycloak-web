@@ -1,0 +1,5 @@
+{
+    "name": "Ant Design Login Theme",
+    "description": "A login theme in the look of Ant Design, built with Keycloakify. Light and dark, with colors, logo and layout set by environment variables of the server. Ready-made JARs for Keycloak 22 to 26.",
+    "website": "https://github.com/Uno-Takashi/keycloakify-antd"
+}
