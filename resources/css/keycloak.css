@@ -68,8 +68,18 @@ table.kc-table-docs > tbody > tr:nth-of-type(odd) > * {
     background-size: cover;
 }
 
+/* background-attachment: fixed makes Safari redraw the whole image on every scroll step */
 .kc-bg-fixed {
-    background-attachment: fixed;
+    background-image: none;
+    clip-path: inset(0);
+}
+
+.kc-bg-fixed::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url(../images/banner.svg) 0 0 / cover;
 }
 
 .btn-primary {
@@ -665,7 +675,8 @@ b.conum * {
 }
 
 @media (prefers-contrast: more) {
-    .kc-bg-triangles {
+    .kc-bg-triangles,
+    .kc-bg-fixed::before {
         background-image: none;
     }
 }
