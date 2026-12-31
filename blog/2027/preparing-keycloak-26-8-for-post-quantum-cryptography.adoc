@@ -1,0 +1,645 @@
+:title: First steps towards post-quantum cryptography with Keycloak 26.8
+:date: 2027-01-01
+:publish: true
+:author: Alexander Schwartz
+:summary: How operators and admins of Keycloak 26.8 can prepare for post-quantum cryptography: hybrid key exchange for TLS connections, and a phase-out of old keys and algorithms.
+
+The US advisories of December 2026 ask organizations to move to post-quantum cryptography faster.
+Keycloak 26.8 has no post-quantum features of its own, but you can prepare today with the settings it has.
+This post is for people who run a Keycloak 26.8 server and may not have set it up themselves.
+You do not need to know cryptography. Technical words are explained at the end, in "Words used in this guide".
+
+In short:
+
+* Upgrade to Keycloak 26.8 first, if you are not there yet.
+* Protect the connections (track A): find out which JDK (the Java runtime Keycloak runs on) you have, and make sure that all callers can use TLS 1.3. Hybrid key exchange, which protects recorded traffic against decryption later, comes from the JDK.
+* Replace old keys and algorithms (track B): start now, because phasing out old keys takes the longest.
+* Remove old settings that block stronger options, enable first, and enforce later.
+
+What this means for you, depending on your JDK:
+
+[cols="1,3",options="header"]
+|===
+|Your JDK |What to do
+
+|25.0.5 or later |The hybrid key exchange `X25519MLKEM768` is offered by default. Remove settings that block it, test your connection paths, then consider enforcing TLS 1.3.
+|21 (the official 26.8 image) |No hybrid key exchange yet. Make sure that TLS 1.3 works and move all callers to it. Then wait for a JDK 21 build with hybrid support, or build your own image with JDK 25.
+|FIPS mode |Wait for hybrid key exchange support in JDK 21, and do not move to JDK 25.
+|===
+
+Keycloak 27 is planned to add more support for post-quantum cryptography (see "Preparing for Keycloak 27").
+
+== Prerequisite and order of work
+
+**Prerequisite: upgrade to Keycloak 26.8 first.**
+Older versions, including 26.6, are no longer supported by the Keycloak project, and their settings, defaults and screens differ from what this guide describes.
+Follow the upgrade guide of Keycloak, and test the upgrade before you start with the steps below.
+
+The work falls into two tracks that need different timing.
+
+* **Track A: protect the connections (hybrid key exchange).**
+  This protects traffic that someone records today and wants to read later.
+  It is short-term, because it mostly needs a JDK that supports it, and it is quick to do once you have one.
+  Not everyone can do it yet, because it depends on the JDK version you run (Steps 3 and 4).
+* **Track B: replace old keys and algorithms.**
+  This covers the keys and algorithms Keycloak uses to sign tokens and cookies, and the passkey settings (Step 5).
+  It does not need a new JDK, so everyone can do it now.
+  Start now anyway, because the old keys cannot be removed quickly: applications and users still hold tokens that old keys signed, and each client must be moved to the new algorithm first.
+  The end of this track, switching the old keys off, is where most of the time goes.
+
+Do these things, in this order:
+
+. Write down what your Keycloak does: which applications log in through it, and which keys and settings it uses (Step 1).
+. Find old settings that nobody needs any more, and remove them (Step 2).
+. Track A: find out which Java version (JDK) runs Keycloak, because it decides whether your connections can use post-quantum protection (Step 3). If it cannot yet, make sure TLS 1.3 works and wait for a JDK that supports it, or decide to move.
+. Track B: add stronger keys next to the old ones and move clients to them step by step (Step 5).
+. Turn on stronger options first, and watch what happens.
+. Only then switch off the weaker options, one system at a time.
+. Check every change with a test (see "Check that a change worked").
+
+== Why now
+
+In December 2026 US government agencies told organizations to move to post-quantum cryptography faster.
+The reasons they give are new mathematical findings, and the long-term risk from quantum computers.
+Attackers already record encrypted traffic today so that they can read it later.
+This is the reason for track A.
+For track B (keys and signatures) the risk is different: a signature cannot be broken after the fact, but replacing old keys takes a long time, so you must begin before the risk is real.
+
+The agencies name algorithms to move away from first:
+
+* Fix immediately: DSA, old Diffie-Hellman groups, and pairing-based cryptography.
+* Move quickly: elliptic curves other than P-384 and P-521, such as P-256 and Ed25519.
+
+Nothing in this guide claims that Keycloak is certified or compliant with any of this guidance.
+The advice that matters most for Keycloak is:
+
+* know what cryptography you use,
+* protect the most exposed and most valuable systems first,
+* use post-quantum options where available and the strongest classic options otherwise,
+* do not leave weaker defaults in place.
+
+== Enabling and enforcing
+
+Every change in this guide is one of two kinds.
+
+* **Enable:** you add something stronger and keep the old option working. Nothing breaks, and you can undo it.
+* **Enforce:** you remove the weaker option so that nobody can use it. This is what the advisories ask for, but it breaks every client that cannot use the stronger option.
+
+Always enable first, watch for problems, and enforce afterwards.
+
+== Step 1: Write down what you have
+
+You cannot change what you have not listed.
+Write down:
+
+* each realm,
+* each client in it, and the owner of the application,
+* the signing algorithm each client uses (in the Admin Console under the client's _Advanced_ tab),
+* what sits in front of Keycloak (proxy, load balancer, ingress),
+* what Keycloak connects to (user directories, databases, mail servers, other identity providers).
+
+If TLS ends at a proxy or load balancer in front of Keycloak, the settings in Steps 3 and 4 do not reach that traffic, so make the same decisions there.
+
+== Step 2: Find and remove old settings
+
+Older installations often carry settings that someone added years ago, for example from a hardening guide or after an incident.
+Some of them now block the stronger options, or keep weak options alive.
+Often nobody remembers why they are there.
+Look for them before you add anything new.
+
+=== First, measure what is in effect
+
+You do not need to read every configuration file to learn what Keycloak does today.
+Ask Keycloak, with the tool `openssl` (version 3.5 or newer; older versions cannot offer the hybrid group, so they would wrongly suggest that it is missing).
+Replace `keycloak.example.org:8443` with your own host name and port.
+
+The goal is to answer two questions:
+
+* **Is TLS 1.3 enabled?** It is the default, and it is the prerequisite for post-quantum protection. If it is off, something in your setup switched it off.
+* **Is hybrid key exchange (HKE) in use?** HKE combines a classic and a post-quantum method, so that recorded traffic stays protected later. Whether it is on by default depends on the JDK version that runs Keycloak: a JDK 25 from 25.0.5 on offers it by default, while JDK 21 and older do not offer it yet (see Step 3). The official 26.8 container image runs on JDK 21, so HKE is off there by default.
+
+. Is TLS 1.3 accepted?
++
+[source,bash]
+----
+openssl s_client -connect keycloak.example.org:8443 -tls1_3 -brief </dev/null
+----
++
+`Protocol version: TLSv1.3` means yes.
+An error means TLS 1.3 is blocked, for example by an old `--https-protocols` or `jdk.tls.*.protocols` setting.
+. What key exchange does Keycloak choose when the client has no special wishes?
++
+[source,bash]
+----
+openssl s_client -connect keycloak.example.org:8443 -brief </dev/null
+----
++
+Read the line `Negotiated TLS1.3 group`.
+`X25519MLKEM768` means HKE is in use.
+If the line is missing, a classic group was used, and the line `Peer Temp Key` names it, for example `X25519`. On the official 26.8 container image (JDK 21) this is the expected result, and on JDK 25.0.5 or newer you should see `X25519MLKEM768`.
+. Can HKE be used at all when the client asks for it?
++
+[source,bash]
+----
+openssl s_client -connect keycloak.example.org:8443 -groups X25519MLKEM768 -brief </dev/null
+----
++
+If this works but test 2 shows another group, HKE is available and only not the default: that is the normal state on a current JDK with a pinned group list.
+If this fails, the JDK does not support it yet (see Step 3), or an old setting blocks it.
+. Optional, for later: are old TLS versions still accepted?
++
+[source,bash]
+----
+openssl s_client -connect keycloak.example.org:8443 -tls1_2 -brief </dev/null
+----
++
+A successful connection means TLS 1.2 is still allowed.
+That is fine while you only want to enable post-quantum capabilities; it is what you switch off later, when you enforce them.
+
+What could go wrong:
+
+* The address you test may belong to a load balancer or proxy that ends the TLS connection, not to Keycloak. Then you see the proxy's settings. Test the Keycloak port directly as well, from inside the network.
+* The test shows the result, not the reason. If the result is not what you want, use the list below to find the setting that causes it.
+* Keycloak's connections to other systems (a user directory, a database, an identity provider) are not covered by this test. Settings for these are in the list below, and "Check that a change worked" shows how to look at them.
+
+=== Where to look for the cause
+
+* The environment variables `JAVA_OPTS_APPEND`, `JAVA_OPTS` and `JAVA_TOOL_OPTIONS`.
+  In a container setup they are in the Kubernetes deployment, the Helm values, the compose file or the Dockerfile (`ENV` lines).
+  With the Keycloak Operator they are in the `unsupported.podTemplate` of the Keycloak resource.
+* The file `conf/keycloak.conf`, `+KC_...+` environment variables, and options on the `kc.sh` command line.
+  With the Operator they are in `additionalOptions` of the Keycloak resource.
+* Your own Dockerfile or Containerfile, in particular copied `java.security` files.
+* In the Admin Console: _Realm settings > Keys > Providers_, _Realm settings > Tokens_, the algorithm settings of each client, and the passkey (WebAuthn) policy.
+
+=== What to look for
+
+Every `+-Djdk...+` and `java.security` setting in this table applies to all incoming and outgoing TLS connections of Keycloak, not only to the HTTPS port.
+
+[cols="1,2,2",options="header"]
+|===
+|You find |Why it matters |What to do
+
+|`+-Djdk.tls.namedGroups=...+` |It fixes the list of key exchange groups. A hybrid group that is not in the list is never used, even on a JDK that offers it. |Remove it so that the JDK default applies, or add `X25519MLKEM768` to the list
+|`+-Djdk.tls.client.protocols=...+`, `+-Djdk.tls.server.protocols=...+` or `+-Dhttps.protocols=...+` |An old list such as `TLSv1.2` blocks TLS 1.3, and so blocks hybrid key exchange. The `client` setting affects Keycloak's outgoing connections |Remove it, or set `TLSv1.3,TLSv1.2`
+|`+-Djdk.tls.ephemeralDHKeySize=...+` |An old tip for the size of Diffie-Hellman keys. It only matters for old cipher suites that nobody should need. |Remove it after the connection tests pass
+|A `java.security` file, or `+-Djava.security.properties=...+` |It may switch old algorithms on again that the JDK has disabled (old TLS versions, SHA-1 signatures, DSA), or it may list `TLSv1.3` in `jdk.tls.disabledAlgorithms`, which switches TLS 1.3 off without any message |Compare it with the JDK default, and remove lines that allow old algorithms
+|`--https-protocols=TLSv1.2` or another old list |It blocks TLS 1.3 |Set `TLSv1.3,TLSv1.2` (the default), or remove the option
+|`+--https-cipher-suites=...+` with a long list |An old list can keep weak suites. If it contains no TLS 1.3 suite (names starting with `TLS_AES_` or `TLS_CHACHA20_`), TLS 1.3 quietly drops out and callers use TLS 1.2 |Remove the option to use the default
+|`+JAVA_OPTS=...+` (not `JAVA_OPTS_APPEND`) |If you set `JAVA_OPTS`, Keycloak drops all its own default Java options |Use `JAVA_OPTS_APPEND` for your additions, and keep only options you understand
+|Key providers for old algorithms, and clients fixed to an old algorithm |They keep old keys in use long after they are needed |See Step 5
+|===
+
+Example, before:
+
+[source,bash]
+----
+JAVA_OPTS_APPEND="-Djdk.tls.namedGroups=secp256r1,secp384r1,x25519 -Dhttps.protocols=TLSv1.2"
+----
+
+After, on a JDK that offers the hybrid group (this blocks no client that worked before):
+
+[source,bash]
+----
+JAVA_OPTS_APPEND="-Djdk.tls.namedGroups=X25519MLKEM768,secp384r1,secp256r1,x25519"
+----
+
+Or remove the line completely and use the JDK defaults.
+
+=== How to remove a setting safely
+
+. Copy the current value into your notes, with the date and the place where you found it.
+. Ask who added it and why. A ticket or the version history of your configuration may tell you.
+. Remove it in a test instance first, and run the tests from "Check that a change worked".
+. Remove it in production, one setting at a time, so that you know which change caused a problem.
+
+What could go wrong:
+
+* A setting was added to fix a problem with one old client, and that client breaks. Ask the owner of every client in your list from Step 1, and keep a note for rollback.
+* You remove two things at once and cannot tell which one broke something. Change one setting at a time.
+* You find a setting that nobody understands. Do not guess: test it in a copy, and if you cannot decide, keep it and add it to your risk list.
+
+== Step 3: Check the JDK (track A)
+
+Every JDK setting in this guide applies to all TLS connections of the Keycloak process.
+That includes incoming connections (browsers, applications, proxies, health checks) and outgoing connections (user directory, database, identity providers, mail server).
+You cannot change it for one of them only.
+Whenever you change a JDK option or the JDK itself, test both directions.
+
+=== Find out which JDK runs Keycloak
+
+Keycloak does not print the JDK version when it starts, but it reports it on request.
+Run the `--version` option of Keycloak, in the same place and the same way as your server runs:
+
+* On a server installation: `bin/kc.sh --version`
+* With a container image: `podman run --rm <your-image> --version` (or `+docker run --rm ...+`)
+* In Kubernetes or with the Operator: `+kubectl exec <keycloak-pod> -- /opt/keycloak/bin/kc.sh --version+`
+
+The line starting with `JVM:` shows the version, for example `+JVM: 21.0.13.1 (Red Hat, Inc. OpenJDK 64-Bit Server VM ...)+`.
+Compare the number with the table below.
+
+What could go wrong:
+
+* You check a different place than production, for example a test machine with another JDK. Run the command in the production container or server.
+* The environment variable `JAVA_HOME` points to another JDK than the one you expect. The output above shows the JDK that Keycloak really uses.
+* A version number does not tell you the vendor's patch level. Use the `openssl` probes from Step 2 as the final proof.
+
+=== What the JDK version means
+
+Hybrid key exchange comes from the JDK, and it applies to inbound connections (browsers, applications, proxies) and to the connections that Keycloak makes to other systems (user directory, database, identity providers).
+Keycloak 26.8 supports OpenJDK 17, 21 and 25, and the official container image uses JDK 21.
+
+[cols="1,2",options="header"]
+|===
+|JDK |What to expect
+
+|25.0.5 or later |`X25519MLKEM768` (a hybrid) is used by default when the other side supports it. You do not need to change anything in Keycloak. The other hybrid groups stay off unless you turn them on.
+|21 |Support might arrive in the first quarter of 2027, depending on the JDK vendor. Oracle's roadmap targets January 2027, and so far only the Oracle builds are confirmed. Other vendors follow their own schedule, so read the release notes of the build you use. The upstream tracker is link:https://bugs.openjdk.org/browse/JDK-8314323[JDK-8314323]. Until you run a build that includes it, assume you have no hybrid key exchange.
+|===
+
+=== Waiting can be a valid choice
+
+If you run JDK 21, you have two options: move to JDK 25 yourself (see "Running 26.8 on JDK 25 in a container"), or wait until your JDK 21 build gets hybrid key exchange.
+Waiting is a valid trade-off.
+A JDK change affects every connection and every library in the process, and you then maintain a setup that the Keycloak project does not ship or test.
+If you use FIPS mode, wait for hybrid key exchange support in JDK 21, and do not move to JDK 25.
+FIPS is otherwise out of scope for this guide.
+
+Even if you decide not to enable hybrid key exchange today, move all callers to TLS 1.3 now, and consider enforcing TLS 1.3 soon (Step 4).
+TLS 1.3 is the prerequisite for hybrid key exchange, so every caller that still needs TLS 1.2 is work you must do later anyway, and it is easier to find them now.
+
+If your startup options already contain `+-Djdk.tls.namedGroups=...+`, the JDK does not add the new default group.
+In that case you stay on classic key exchange until you add `X25519MLKEM768` to your list.
+Leaving it out is a valid choice while you test your connection paths (see below).
+
+=== Settings
+
+Set JDK options with the `JAVA_OPTS_APPEND` environment variable, for example `+-Djdk.tls.namedGroups=...+`.
+They apply to all inbound connections (browsers, applications, proxies, health checks) and to all outgoing connections (user directory, database, identity providers, mail server), not only to the HTTPS port.
+
+==== The list of key exchange groups
+
+At the start of every TLS connection, both sides agree on a "group": the mathematical method that creates the shared secret for this connection.
+The setting `jdk.tls.namedGroups` is a list of group names, separated by commas.
+Keycloak accepts only groups that are in the list.
+The order of the list does not decide which group is used: in a test on JDK 25.0.5, the group followed the order in which the caller offered its groups, whichever way the list was ordered.
+So you cannot keep the hybrid in the list but make it less preferred.
+The choice is to include it or to leave it out.
+If you do not set it, the JDK uses its own default list.
+
+[cols="1,2,2",options="header"]
+|===
+|Name in the list |What it is |Post-quantum protected?
+
+|`X25519MLKEM768` |Hybrid: the classic X25519 plus the post-quantum ML-KEM-768 |Yes
+|`SecP256r1MLKEM768` |Hybrid: classic P-256 plus ML-KEM-768 |Yes
+|`SecP384r1MLKEM1024` |Hybrid: classic P-384 plus ML-KEM-1024, the highest strength level |Yes
+|`x25519`, `secp256r1`, `secp384r1`, `secp521r1` |Classic methods, widely supported |No
+|`ffdhe2048`, `ffdhe3072` and similar |Classic methods with large numbers, rarely needed |No
+|===
+
+Write the names exactly as shown, because a misspelled name may be ignored without an error message.
+Check with the `openssl` probes from Step 2 after every change.
+
+==== Enable: add the hybrid group
+
+Use a JDK build that offers it (see the table above) and leave `jdk.tls.namedGroups` unset.
+If an old setting exists, add `X25519MLKEM768` and keep the classic groups, for example:
+
+[source,bash]
+----
+-Djdk.tls.namedGroups=X25519MLKEM768,x25519,secp256r1,secp384r1
+----
+
+Clients that support the hybrid use it, and all other clients keep working with a classic group.
+
+==== Enforce: remove the classic groups
+
+Only do this after the tests show that every client in your list from Step 1 can use a hybrid group.
+A list with hybrid groups only looks like this:
+
+[source,bash]
+----
+-Djdk.tls.namedGroups=X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024
+----
+
+Any client that cannot use one of these groups can no longer connect, so do this one system at a time.
+
+Important: the group list works only for TLS 1.3.
+To enforce hybrid key exchange, you must also restrict Keycloak to TLS 1.3 (Step 4).
+Whether to remove the P-256 and X25519 based methods is a decision you make last, because many clients depend on them.
+Leave `ffdhe*` groups out of the list, unless a client you know needs them.
+
+==== Other settings
+
+[cols="1,2",options="header"]
+|===
+|Goal |Setting
+
+|No old TLS versions for connections from Keycloak |`-Djdk.tls.client.protocols=TLSv1.3` (system property). The list of disabled algorithms, `jdk.tls.disabledAlgorithms`, is not a `-D` option: it lives in the JDK's `java.security` file and is changed with a file passed as `-Djava.security.properties`
+|===
+
+What could go wrong:
+
+* A proxy, firewall or older server fails with the larger handshake of a hybrid. Test it as described below.
+* A pinned group list blocks a connection to a system you forgot. Test every connection from your list in Step 1.
+
+.Test for problems with the larger handshake
+[%collapsible]
+======
+The first message of a hybrid connection is about 1.2 KB larger than a classic one, because it carries the post-quantum key.
+It may no longer fit into one network packet.
+Some devices on the way cannot handle that: older load balancers, firewalls, intrusion detection systems, and proxies that inspect TLS.
+They drop or reset the connection, and the symptom is a timeout or a connection reset, not a clear error message.
+This can hit incoming connections (a device between the caller and Keycloak) and outgoing connections (a device between Keycloak and a user directory, database or identity provider).
+The problem can appear right after a JDK change, because a JDK with hybrid support offers the hybrid by default, and right after you enable hybrid key exchange yourself, for example by adding `X25519MLKEM768` to `jdk.tls.namedGroups`.
+
+Test each path from the place where the connection starts, with `openssl` 3.5 or newer.
+Compare a classic group with the hybrid group:
+
+[source,bash]
+----
+# classic key exchange
+openssl s_client -connect target.example.org:443 -groups X25519 -brief </dev/null
+# hybrid key exchange
+openssl s_client -connect target.example.org:443 -groups X25519MLKEM768 -brief </dev/null
+----
+
+* **Incoming paths:** run the test on a machine on the caller's side of the proxy or load balancer, and use the address and port that callers use for Keycloak. Do this for each way in (for example the internet, the office network, and the internal network).
+* **Outgoing paths:** run the test on the Keycloak server or in the Keycloak pod, because the network path must be the same. Use the host name and port of each system on your list from Step 1, for example the secure LDAP port of the user directory or the host of an external identity provider.
+* **Read the result:** if the first command works and the second one hangs, times out or is reset, a device on the way cannot handle the larger handshake. If both work, the path is fine. If both fail, the cause is something else, for example the address or a certificate problem.
+* **Systems that do not speak TLS from the first byte** (for example a database or directory that starts plain and then upgrades) need a different test, or a test with the real client. Ask the owner of that system.
+
+If a path fails:
+
+* Ask the owner of the device to update it or to allow the larger handshake. This is the right fix.
+* If you cannot fix it soon, do not enable the hybrid group on that Keycloak yet. The JDK setting applies to all connections, so there is no way to leave it out for one path only.
+======
+
+.Running 26.8 on JDK 25 in a container
+[%collapsible]
+======
+The official 26.8 image ships with JDK 21, but Keycloak 26.8 supports JDK 25.
+You can add JDK 25 to the image yourself, using the "Installing additional RPM packages" approach from the link:https://www.keycloak.org/server/containers[containers guide].
+Keycloak does not publish or test this image, so you are responsible for rebuilding it when Keycloak or the JDK has an update.
+
+[source,dockerfile]
+----
+FROM registry.access.redhat.com/ubi9 AS jdk-build
+RUN mkdir -p /mnt/rootfs
+RUN dnf install --installroot /mnt/rootfs java-25-openjdk-headless --releasever 9 --setopt install_weak_deps=false --nodocs -y && \
+    dnf --installroot /mnt/rootfs clean all && \
+    rpm --root /mnt/rootfs -e --nodeps setup
+
+FROM quay.io/keycloak/keycloak:26.8
+COPY --from=jdk-build /mnt/rootfs /
+ENV JAVA_HOME=/usr/lib/jvm/java-25-openjdk
+----
+
+What the file does:
+
+* The first stage installs only the JDK and what it needs into a separate folder.
+* The second stage copies that folder into the Keycloak image.
+* `JAVA_HOME` makes Keycloak start with the new JDK. The old JDK 21 stays in the image but is not used.
+
+If you build an optimized image with `kc.sh build`, as the containers guide describes, add the same `COPY` and `ENV` lines to the builder stage too.
+Then building and running use the same JDK.
+I did not test this combination.
+
+What could go wrong:
+
+* You stop receiving JDK security fixes. Rebuild on a schedule.
+* Building and running use different JDKs. Add the JDK to every stage that runs Keycloak.
+* Nobody knows why the image is special. Keep the file in version control with a comment.
+======
+
+== Step 4: Keycloak startup options (track A)
+
+These options set what the HTTPS port accepts.
+You set them as command line options or environment variables when you start Keycloak.
+
+Even if you do not enable hybrid key exchange today, migrate all callers to TLS 1.3 now, and consider enforcing it soon.
+That is work you need anyway, and it does not depend on the JDK version.
+
+Post-quantum protection of the connection works only with TLS 1.3.
+The hybrid key exchange groups are defined for TLS 1.3, so a connection that uses TLS 1.2 always uses a classic method, even on a JDK that offers hybrids.
+Keeping TLS 1.3 enabled is therefore the first requirement, and switching TLS 1.2 off is how you make sure that no connection falls back to a classic method.
+
+A group list such as `jdk.tls.namedGroups` works only for TLS 1.3.
+A TLS 1.2 client can still connect with a classic method, and nothing warns you.
+So to enforce hybrid key exchange, restrict Keycloak to TLS 1.3 with `--https-protocols=TLSv1.3`.
+Clients that only speak TLS 1.2 then stop working, so check them first (see "Find out who still uses TLS 1.2" below).
+Do it in this order: confirm TLS 1.3 works (Step 2), enable the hybrid group (Step 3), then switch TLS 1.2 off.
+
+[cols="1,2,2",options="header"]
+|===
+|Goal |Enable |Enforce
+
+|TLS 1.3 |Keep the default `--https-protocols=TLSv1.3,TLSv1.2` |`--https-protocols=TLSv1.3`
+|Cipher suites (the encryption methods allowed) |Leave `--https-cipher-suites` unset |Leave it unset. With TLS 1.3 only, the JDK offers just its few modern suites, so you do not need to choose. If the option is set, remove it (Step 2)
+|Management interface |n/a |Set the same with `--https-management-protocols` and `--https-management-cipher-suites`
+|Server certificate |Use the strongest your clients accept: RSA 3072 bit or larger, or an elliptic curve P-384 |Do not use DSA, P-256 or Ed25519 certificates on sensitive systems
+|===
+
+Keycloak checks the certificate files every hour (`--https-certificates-reload-period`), so you can replace a certificate without a restart.
+Keycloak 26.8 has no option for key exchange groups, so that setting lives in the JDK (Step 3).
+
+What could go wrong:
+
+* Old clients, monitoring tools or health checks cannot connect after you enforce TLS 1.3. Check them in a test instance first.
+
+=== Find out who still uses TLS 1.2
+
+Keycloak 26.8 has no ready-made report for this.
+You have two practical sources.
+
+**Keycloak's HTTP access log.**
+It can show the cipher suite of each request, and the cipher suite tells you the TLS version:
+
+* `+TLS_AES_...+` or `+TLS_CHACHA20_...+`: TLS 1.3.
+* `+TLS_ECDHE_...+` or `+TLS_DHE_...+`: TLS 1.2. These connections can never use hybrid key exchange.
+
+Turn it on with these startup options:
+
+[source,bash]
+----
+--http-access-log-enabled=true --http-access-log-pattern='%h "%r" %s %{SSL_CIPHER}'
+----
+
+A line then looks like this (tested on the 26.8 container image):
+
+[source]
+----
+172.17.0.1 "GET /realms/master HTTP/1.1" 200 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+----
+
+`%h` is the address of the caller, so you can find the system behind it.
+Search the log for lines with `TLS_ECDHE` or `TLS_DHE`.
+
+What could go wrong:
+
+* The address may be that of a proxy or load balancer, not of the real caller. Then use the proxy's log (see below), or ask the proxy to pass the caller's address in a header and add `+%{i,Forwarded}+` to the pattern.
+* The log shows the TLS version, but not the key exchange group. It cannot tell you who does not use a hybrid. With TLS 1.3 on a JDK with hybrid support, assume that callers that support hybrids use one.
+* The access log has a cost for busy servers, and it contains addresses of people. Switch it on for a limited time, and check your privacy rules.
+* The access log covers incoming requests only. For outgoing connections, ask the owner of each system Keycloak connects to (user directory, database, identity provider, mail server) which TLS version and key exchange it supports and uses.
+
+**The log of a proxy or load balancer in front of Keycloak.**
+If it ends the TLS connection, it sees the TLS version, and often the key exchange group, of every caller.
+Look in its documentation for log variables for the TLS protocol and the key exchange group.
+
+== Step 5: Realm keys and algorithms (track B)
+
+Realm settings are stored in the database.
+An upgrade does not change them, so a realm created years ago still has its original keys and defaults.
+Start with realms that are reachable from the internet or hold the most sensitive data.
+
+Defaults in 26.8, for old and new realms:
+
+* `rsa-generated` keys are 2048 bit.
+* The default signature algorithm is `RS256`.
+* `ecdsa-generated` uses the curve P-256.
+* The passkey (WebAuthn) policy offers `ES256` and `RS256`.
+* `aes-generated` keys are 256 bit if the provider was created on 26.7 or later, and 128 bit if it is older.
+
+[cols="1,2,2",options="header"]
+|===
+|Goal |Enable |Enforce
+
+|Stronger signing keys |In _Realm settings > Keys > Providers_ add `rsa-generated` with 3072 bit, or `ecdsa-generated` with P-384, with a higher priority than the old key |Make the old key passive, then delete it later (see "Replacing a key safely")
+|Default signature algorithm |Add the new keys first |Change the default in _Realm settings > Tokens_ to an algorithm that the new key supports, such as `ES384` or `PS384`
+|Algorithm for one client |Add the new keys first |Set the algorithms per client, then use the `SecureSigningAlgorithmExecutor` client policy to refuse others
+|Ed25519 and P-256 keys |n/a |Remove `eddsa-generated` and P-256 `ecdsa-generated` providers when no client needs them
+|AES key |Add a new `aes-generated` provider with key size 32 and a higher priority (see the 26.7 upgrade notes) |Remove the 128 bit provider after a transition period
+|Client secrets |New secrets are 86 characters (HS512) since 26.7 |Rotate the old secrets
+|===
+
+Keycloak signs with the realm's active key for the chosen algorithm.
+You cannot give each client its own realm key, but you can choose the algorithm per client.
+That is how you move clients over one at a time.
+A client's own keys (its JWKS, JWKS URL or SAML certificate) only check what the client sends to Keycloak.
+
+=== Replacing a key safely
+
+. Add the new key with a higher priority than the old one.
+Keycloak signs new tokens and cookies with it.
+. Keep the old key as passive.
+It still checks tokens and cookies that carry its `kid`, and it stays in the realm's public key list (JWKS).
+. Wait.
+The login cookie is re-signed when the user next logs in, and tokens are re-signed when applications refresh them.
+   Offline tokens only change when the application refreshes them.
+. Delete the old key only after the longest session, refresh token and offline token lifetime has passed.
+Deleting it makes every cookie and token with that `kid` fail.
+   The user session survives, but those users must log in again.
+
+Two more facts:
+
+* Cookies and offline tokens from very old versions carry no `kid`. Keycloak checks those with the active key, so adding a higher-priority key invalidates them. Current cookies carry a `kid`.
+* Each client must understand the new algorithm and fetch the new public keys before you change the default. This includes SAML applications and adapter libraries.
+
+If a client fails, make the old key active again by raising its priority.
+
+What could go wrong:
+
+* Users are logged out, or an application stops working, after you deleted the old key. Keep it passive for longer.
+* One application cannot read tokens signed with the new algorithm. Test each client in a test instance first.
+* You cannot go back. Take a database backup before every change and write down the old values.
+
+=== Passkeys
+
+Keycloak sends its list of allowed signature algorithms to the user's authenticator (the device or app that holds the passkey) in the configured order.
+The authenticator uses the first one it supports.
+With the default list, new passkeys use `ES256`, which is P-256.
+
+* Put `ES384` before `ES256`: authenticators that support it then create a stronger key, and the others still fall back to `ES256`.
+* Do not remove `ES256`: most authenticators would be locked out.
+* No post-quantum passkey algorithm is supported in 26.8. It needs support in both Keycloak and the authenticators.
+* A passkey signature only proves who is logging in at that moment. It cannot be recorded and read later, so it is less urgent than key exchange and realm signing keys.
+* Asking existing users to register again is not worthwhile until authenticators offer a better algorithm.
+
+== Check that a change worked
+
+Run these tests before and after each change.
+
+* **Connections to Keycloak:** the `openssl s_client` commands in Step 2 show the TLS version, cipher and key exchange group in use.
+  After you enforce, check that a connection with the weaker setting is refused.
+* **Connections from Keycloak:** Keycloak 26.8 offers no simple view of what it negotiates with other systems. Ask the owner of each system, or use the logs of that system.
+* **JDK:** `java -version` and the vendor's release notes tell you the version, but the connection test above is the reliable check.
+* **Keys:** open `/realms/<realm>/protocol/openid-connect/certs` to see every key's `kid`, algorithm and use. The Admin Console shows which keys are active, passive or disabled.
+* **Clients:** decode a sample token from each client and check the `alg` and `kid` values in its header.
+* **Before deleting a key:** make sure no live cookies or tokens still use its `kid`.
+
+== What you cannot fix from Keycloak
+
+Add these to your list from Step 1, and keep them in a risk list.
+
+* Certificates and key exchange of the directories, databases, mail servers and other identity providers that Keycloak connects to.
+* The certificate authorities and trust stores behind them.
+* Applications and libraries that only support `RS256` or `ES256`.
+* Authenticators and devices, including firmware.
+
+Ask vendors when they will support post-quantum algorithms, and prefer products that can change algorithms without replacing hardware.
+
+== Preparing for Keycloak 27
+
+Keycloak 27 is planned to add more support for post-quantum cryptography, and the details are not final.
+It is also a major version that removes old features and changes themes and some APIs, so for some installations the upgrade is a big project.
+Read link:https://www.keycloak.org/2026/12/keycloak-27-breaking-changes[Breaking Changes in Keycloak 27], and stop using the deprecated features it lists while you are still on 26.8.
+
+To prepare:
+
+* **Keep the list from Step 1 current.** The advisories expect continuing work, not one change.
+* **Add new keys next to the old ones, and do not replace a key in place.** Keycloak can hold several keys in a realm at the same time. Add the new one, let clients start using it, and remove the old one when nothing uses it any more (see "Replacing a key safely"). Some post-quantum designs put old and new algorithms into one combined certificate. Do not plan around that, because the US guidance prefers two separate sets of keys.
+* **Test on a copy.** Restore a database backup into a test instance and try each change there first.
+
+== What could go wrong overall
+
+Changes to cryptography settings tend to fail for a few typical reasons.
+The table lists them with a way to prevent each one.
+
+[cols="1,2",options="header"]
+|===
+|What went wrong |How to prevent it
+
+|A forgotten client, proxy or integration breaks |Use the list from Step 1 and ask the owner of each application
+|A stricter setting blocks old clients nobody knew about |Enable first, watch for failures, and enforce afterwards
+|A proxy, firewall or older server cannot handle the larger handshake of a hybrid key exchange, and connections time out or are reset |Before you enable it, test every path with `openssl`, once with a classic group and once with the hybrid group (see "Test for problems with the larger handshake" in Step 3). Ask the owner of a failing device to update it, and do not enable the hybrid group until the path works
+|Nobody remembers what was changed and why |Record each change with the date and the old value
+|The JDK or image is never updated |Put a regular rebuild and update check in your calendar
+|===
+
+== Your next steps
+
+You do not need to wait for Keycloak 27 to start.
+Most of the work is to find out what you have, and that is safe to do today.
+
+Start with:
+
+. Write down your realms, clients and connections (Step 1), and find out which JDK runs Keycloak (Step 3).
+. Run the `openssl` probes from Step 2 against a test instance, and keep the results.
+. Look for old settings that block TLS 1.3 or the hybrid key exchange, and note who added them and why.
+
+Then follow-up with:
+
+. Move every caller to TLS 1.3, and test the paths that a larger handshake could break.
+. Add stronger realm keys next to the old ones, and move clients to them one at a time (Step 5).
+. If your JDK offers hybrid key exchange, enable it first, and watch for failures.
+
+Later, when the tests show that nothing needs the weaker options, enforce TLS 1.3, and remove the old keys.
+
+If you hit a problem that this post does not cover, or you find a setting that is wrong, please tell the community in link:https://github.com/keycloak/keycloak/discussions[GitHub Discussions].
+
+== Words used in this guide
+
+* **Algorithm:** a specific method for signing or encrypting data, such as `RS256` or `ES384`.
+* **Key:** a secret value (plus a public partner) that an algorithm uses. Keycloak holds several keys per realm to sign things.
+* **Realm:** a separate set of users, applications and settings inside Keycloak.
+* **Client:** an application that logs users in through Keycloak.
+* **Connecting party:** anything that opens a TLS connection to Keycloak, or that Keycloak connects to. Examples: users' web browsers, your applications (clients), mobile apps, command line tools, reverse proxies and load balancers, health checks and monitoring, and, in the other direction, a user directory (LDAP), a database, an external identity provider or a mail server. In this guide, "client" in a TLS context means any of these.
+* **TLS:** the protection used for HTTPS connections. TLS 1.3 is the newest version.
+* **Key exchange:** the first step of a TLS connection, where both sides agree on a secret. This is the part attackers record and want to break later.
+* **Hybrid key exchange:** a key exchange that combines a classic method and a post-quantum one. The connection stays safe if one of them is broken. A hybrid is not required, and it is not automatically fully post-quantum.
+* **JDK:** the Java runtime that Keycloak runs on. Much of the TLS behavior comes from it, not from Keycloak.
+* **Signing key and signature:** Keycloak signs tokens and cookies so that others can check they are real.
+* **Active and passive key:** Keycloak signs with the active key. A passive key does not sign any more, but still checks old signatures.
+* **`kid`:** the name of the key that signed a token. It is stored in the token.
+* **Token:** a signed message that tells an application who the user is.
