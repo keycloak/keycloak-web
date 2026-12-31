@@ -1,4 +1,4 @@
-:title: Preparing Keycloak 26.8 for post-quantum cryptography: what to do now
+:title: First steps towards post-quantum cryptography with Keycloak 26.8
 :date: 2027-01-01
 :publish: true
 :author: Alexander Schwartz
